@@ -16,8 +16,9 @@ A reproducible, **skill-governed multi-agent data science system** executed end-
 | **Independent Verification (`dsagent verify`)** | **`19 / 19` checks PASSED**, `0` AST scan violations | [`artifacts/tables/final_verification.json`](artifacts/tables/final_verification.json) |
 | **Adversarial Red-Team Suite (`dsagent redteam`)** | **`6 / 6` leakage attacks caught** | [`artifacts/redteam/redteam_report.json`](artifacts/redteam/redteam_report.json) |
 
-## Final Report & Artifacts
+## Video Demo, Final Report & Artifacts
 
+- **YouTube Video Walkthrough:** [Watch the Demo on YouTube](https://youtu.be/tbRBi0QbwCA) (`https://youtu.be/tbRBi0QbwCA`)
 - **Comprehensive 18-Section Final Report:** [`reports/final_report.md`](reports/final_report.md) (100% artifact-traced metrics + 18 matplotlib figures in [`reports/figures/`](reports/figures/))
 - **Hold-Out Certificate & Trace:** [`artifacts/holdout_certificate.json`](artifacts/holdout_certificate.json) | [`artifacts/agent_trace.json`](artifacts/agent_trace.json) | [`artifacts/redteam/redteam_report.json`](artifacts/redteam/redteam_report.json)
 
