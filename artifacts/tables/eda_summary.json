@@ -1,0 +1,89 @@
+{
+  "train_data_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+  "n_train": 39032,
+  "pos_rate_train": 0.239419,
+  "missing_pct_train": {
+    "workclass": 5.7619,
+    "occupation": 5.785,
+    "native-country": 1.7319
+  },
+  "education_exact_1to1": true,
+  "education_unique_pairs": 16,
+  "numeric_summary": {
+    "age": {
+      "mean": 38.6733,
+      "std": 13.7527,
+      "median": 37.0,
+      "min": 17.0,
+      "max": 90.0,
+      "zero_pct": 0.0
+    },
+    "fnlwgt": {
+      "mean": 189665.8995,
+      "std": 105917.0493,
+      "median": 178100.0,
+      "min": 12285.0,
+      "max": 1490400.0,
+      "zero_pct": 0.0
+    },
+    "education-num": {
+      "mean": 10.083,
+      "std": 2.5708,
+      "median": 10.0,
+      "min": 1.0,
+      "max": 16.0,
+      "zero_pct": 0.0
+    },
+    "capital-gain": {
+      "mean": 1086.3893,
+      "std": 7478.2794,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 99999.0,
+      "zero_pct": 91.75
+    },
+    "capital-loss": {
+      "mean": 87.8328,
+      "std": 403.6486,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 4356.0,
+      "zero_pct": 95.31
+    },
+    "hours-per-week": {
+      "mean": 40.4177,
+      "std": 12.4154,
+      "median": 40.0,
+      "min": 1.0,
+      "max": 99.0,
+      "zero_pct": 0.0
+    }
+  },
+  "mutual_information": {
+    "age": 0.067394,
+    "workclass": 0.015085,
+    "fnlwgt": 0.034422,
+    "education": 0.063519,
+    "education-num": 0.063852,
+    "marital-status": 0.109263,
+    "occupation": 0.063112,
+    "relationship": 0.115182,
+    "race": 0.005793,
+    "sex": 0.025514,
+    "capital-gain": 0.082051,
+    "capital-loss": 0.037738,
+    "hours-per-week": 0.043154,
+    "native-country": 0.005688
+  },
+  "figures": [
+    "01_target_balance.png",
+    "02_missingness.png",
+    "03_numeric_by_class.png",
+    "04_capital_log.png",
+    "05_categorical_rates.png",
+    "06_spearman_heatmap.png",
+    "07_education_redundancy.png",
+    "08_mutual_info.png",
+    "09_age_hours_hexbin.png"
+  ]
+}

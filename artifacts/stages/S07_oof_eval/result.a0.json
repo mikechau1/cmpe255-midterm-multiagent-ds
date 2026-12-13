@@ -1,0 +1,124 @@
+{
+  "stage": "S07_oof_eval",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/tables/metrics_oof.csv",
+      "sha256": "549d063d16f5cbe37cef154b70af93a828c8dc4558cb4f1db61f2447a780dd40",
+      "kind": "table"
+    },
+    {
+      "path": "artifacts/tables/selection.json",
+      "sha256": "8bd814c4e05be668d97099f7210d3abf8e645df89765fdf427b53f55549e6b55",
+      "kind": "json"
+    },
+    {
+      "path": "artifacts/tables/calibration_oof.json",
+      "sha256": "be0722d25c704a256e3c281f2e38ee41315d911589b598377008dec945400424",
+      "kind": "json"
+    },
+    {
+      "path": "artifacts/tables/error_profile_oof.csv",
+      "sha256": "a228af4b15e80035343ae62615d5f13bca7b088021e128c5b4e371330729564a",
+      "kind": "table"
+    },
+    {
+      "path": "artifacts/tables/perm_importance_oof.csv",
+      "sha256": "d7981f06fbad849aff702a2f1ff44dbacd8ea8e3ee0d3e993c0a03107fba7831",
+      "kind": "table"
+    },
+    {
+      "path": "artifacts/tables/slices_oof.csv",
+      "sha256": "ca7b93cd2b0f55d929679874be6ff2607ce3b321de5346e362fe409262946405",
+      "kind": "table"
+    },
+    {
+      "path": "artifacts/tables/fairness_ablation_oof.json",
+      "sha256": "4a747d5412daa1505bf36c044d2f6fbdbaf96f9471a848366de9ecac6e9bcfce",
+      "kind": "json"
+    },
+    {
+      "path": "reports/figures/10_reliability_oof.png",
+      "sha256": "17f03ef3a34cae1de82c4900b32e0d5f3b85e644f70549b74e9897d9e4b53e02",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/11_threshold_curve.png",
+      "sha256": "146b7ca5b3ed062677ab821830527d35307c65b01fe0746d50ff91ee6c593310",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/12_roc_pr_oof.png",
+      "sha256": "2c4eeda540fabad2aa03f9256deeb8b6cfa0bb47a958707f9851ef6beeaa8c82",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/13_model_comparison.png",
+      "sha256": "2d0e2fc6004970c319fbc1c1ee9d1d21aa9098a69aab509747ea1940ccb8f088",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/14_confusion_oof.png",
+      "sha256": "13175701f4c0a4a24b35511ae58fad310a09e29828c2c2ba7260772b2d49f0ef",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/15_perm_importance.png",
+      "sha256": "cddaf2c317b0507742acdf6a3bf031b1ff229efc30fc6d85647eeaa2cb254cfa",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/16_slice_tpr_fpr.png",
+      "sha256": "d5a094f98dab1d40d1a6b8eac1c395a3f9ddeff91da504b847bee2e6e7a9feb0",
+      "kind": "figure"
+    }
+  ],
+  "metrics": {
+    "selected_oof_roc_auc": 0.927712,
+    "selected_oof_pr_auc": 0.825499,
+    "selected_oof_brier": 0.088592,
+    "oof_threshold": 0.375
+  },
+  "notes": [
+    "Selected 'hist_gradient_boosting' via 1-SE rule (OOF ROC-AUC=0.9277, calibration='sigmoid', OOF threshold=0.3750)."
+  ],
+  "data": {
+    "expected_metrics": [
+      "roc_auc",
+      "pr_auc",
+      "f1",
+      "balanced_accuracy",
+      "accuracy",
+      "mcc",
+      "log_loss",
+      "brier_score",
+      "ece"
+    ],
+    "computed_metrics": [
+      "roc_auc",
+      "pr_auc",
+      "f1",
+      "balanced_accuracy",
+      "accuracy",
+      "mcc",
+      "log_loss",
+      "brier_score",
+      "ece"
+    ],
+    "selected_oof_auc": 0.927712,
+    "dummy_oof_auc": 0.5,
+    "slice_groups": [
+      "sex",
+      "race",
+      "age_band",
+      "marital-status"
+    ],
+    "suppressed_slices": [
+      {
+        "slice_col": "marital-status",
+        "group": "Married-AF-spouse",
+        "n": 28
+      }
+    ]
+  }
+}

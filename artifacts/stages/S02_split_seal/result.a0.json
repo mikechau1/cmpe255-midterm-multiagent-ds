@@ -1,0 +1,30 @@
+{
+  "stage": "S02_split_seal",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/split_manifest.json",
+      "sha256": "86a536350fff8d5953ed94efb4810e6fc58c401d58a4dc012863dc63c0eaaa0c",
+      "kind": "json"
+    },
+    {
+      "path": "artifacts/vault/vault_state.json",
+      "sha256": "17851be7229a060953a495763241e85c62f9f3f07aa2661891a3f757d2bcfd41",
+      "kind": "json"
+    }
+  ],
+  "metrics": {
+    "n_train": 39032.0,
+    "n_test": 9758.0,
+    "pos_rate_train": 0.239419,
+    "pos_rate_test": 0.239393
+  },
+  "notes": [
+    "Stratified 80/20 split sealed: 39032 train, 9758 hold-out (row-hash overlap=0). Raw full dataframe purged from memory."
+  ],
+  "data": {
+    "index_overlap": 0,
+    "row_hash_overlap": 0,
+    "feature_only_overlap": 2
+  }
+}

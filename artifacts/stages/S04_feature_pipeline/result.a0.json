@@ -1,0 +1,58 @@
+{
+  "stage": "S04_feature_pipeline",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/tables/feature_spec.json",
+      "sha256": "f9032e583d1a6890f3f66f2845bf88a234380392210796faa205def14b26119e",
+      "kind": "json"
+    },
+    {
+      "path": "artifacts/tables/single_feature_screen.csv",
+      "sha256": "99ae7ac3670b5b661d8a8c12862dd37c49a36cd29f9b256ce6beacf7a6f6fb84",
+      "kind": "table"
+    }
+  ],
+  "metrics": {
+    "n_retained_features": 12.0,
+    "max_single_feature_auc": 0.779281
+  },
+  "notes": [
+    "Built linear & tree ColumnTransformer pipelines (12 features, dropped ['education', 'fnlwgt']). Max univariate in-fold AUC=0.7793 (relationship)."
+  ],
+  "data": {
+    "all_pipelines_valid": true,
+    "checked_pipelines": [
+      "logistic_regression",
+      "hist_gradient_boosting"
+    ],
+    "feature_columns": [
+      "age",
+      "education-num",
+      "hours-per-week",
+      "capital-gain",
+      "capital-loss",
+      "workclass",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country"
+    ],
+    "single_feature_aucs": {
+      "age": 0.681563,
+      "workclass": 0.569749,
+      "education-num": 0.714157,
+      "marital-status": 0.769853,
+      "occupation": 0.70134,
+      "relationship": 0.779281,
+      "race": 0.537374,
+      "sex": 0.617671,
+      "capital-gain": 0.5894,
+      "capital-loss": 0.533306,
+      "hours-per-week": 0.670643,
+      "native-country": 0.515006
+    }
+  }
+}

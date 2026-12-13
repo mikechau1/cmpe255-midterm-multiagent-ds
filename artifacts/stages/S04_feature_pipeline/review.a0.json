@@ -1,0 +1,40 @@
+{
+  "stage": "S04_feature_pipeline",
+  "gates": [
+    {
+      "gate_id": "G_PIPELINE_ONLY",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "checked_pipelines": [
+          "logistic_regression",
+          "hist_gradient_boosting"
+        ]
+      },
+      "message": "All preprocessors wrapped in Pipeline/ColumnTransformer"
+    },
+    {
+      "gate_id": "G_NO_TARGET_IN_X",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "forbidden_columns_present": []
+      },
+      "message": "Target column absent from feature matrix"
+    },
+    {
+      "gate_id": "G_SINGLE_FEATURE_AUC",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "max_feature": "relationship",
+        "max_auc": 0.779281,
+        "flagged_block": {},
+        "flagged_warn": {}
+      },
+      "message": "Max single-feature AUC 0.7793 (relationship) <= 0.98"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

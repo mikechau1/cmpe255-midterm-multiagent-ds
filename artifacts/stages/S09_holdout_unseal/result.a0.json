@@ -1,0 +1,65 @@
+{
+  "stage": "S09_holdout_unseal",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/holdout_certificate.json",
+      "sha256": "48281cdbac0a142791c622c54eb2badde74fdb25884f4a0cb73dd012a63c1a83",
+      "kind": "json"
+    },
+    {
+      "path": "artifacts/tables/metrics_test.csv",
+      "sha256": "d7fb960a74669ab081cc2a8b37a28d0a80d175a6c8a1e0cea757f120b193db7b",
+      "kind": "table"
+    },
+    {
+      "path": "artifacts/tables/slices_test.csv",
+      "sha256": "f848d423c4ea1776f619e6da1399e7c123d5c964d8eddb49a3916523e3d08fbe",
+      "kind": "table"
+    },
+    {
+      "path": "reports/figures/17_reliability_test.png",
+      "sha256": "e99e81c637337ca1a4ee623718fa2d3fc46c3124d292d4ae4a558109ebfc2227",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/18_roc_pr_test.png",
+      "sha256": "04324591243b73ac3c948ca5d0b3dfaf86b58bac53d78016f4c82ae0dc41914a",
+      "kind": "figure"
+    }
+  ],
+  "metrics": {
+    "test_roc_auc": 0.930256,
+    "test_pr_auc": 0.834531,
+    "test_f1": 0.734436,
+    "test_brier_score": 0.086371
+  },
+  "notes": [
+    "Honest hold-out scored ONCE (read_count=1): ROC-AUC=0.9303, PR-AUC=0.8345, F1=0.7344, |CV-Test| gap=0.0025."
+  ],
+  "data": {
+    "gap": {
+      "cv_roc_auc_mean": 0.927712,
+      "cv_roc_auc_std": 0.003549,
+      "test_roc_auc": 0.930256,
+      "signed_diff_test_minus_cv": 0.002544,
+      "abs_gap": 0.002544,
+      "tolerance": 0.02,
+      "within_tolerance": true
+    },
+    "test_roc_auc": 0.930256,
+    "slice_groups": [
+      "sex",
+      "race",
+      "age_band",
+      "marital-status"
+    ],
+    "suppressed_slices": [
+      {
+        "slice_col": "marital-status",
+        "group": "Married-AF-spouse",
+        "n": 9
+      }
+    ]
+  }
+}

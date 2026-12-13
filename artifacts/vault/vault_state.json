@@ -1,0 +1,12 @@
+{
+  "sealed_at_step": 12,
+  "read_count": 1,
+  "reads": [
+    {
+      "step": 69,
+      "run_id": "full-s255",
+      "precommit_sha256": "28560f4b0709dc9ac43d8408e30282a3532cb8f1fba8e0083366ce1948466e9e",
+      "wall_time": "2026-12-13T17:22:07+00:00"
+    }
+  ]
+}

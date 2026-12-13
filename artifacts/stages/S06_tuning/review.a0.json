@@ -1,0 +1,52 @@
+{
+  "stage": "S06_tuning",
+  "gates": [
+    {
+      "gate_id": "G_BASELINES_PRESENT",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "present": [
+          "dummy_prior",
+          "dummy_stratified",
+          "logistic_regression"
+        ],
+        "missing": []
+      },
+      "message": "Required baselines (Dummy prior/stratified + LR) present"
+    },
+    {
+      "gate_id": "G_TUNING_TRAIN_ONLY",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "study_train_hashes": {
+          "logistic_regression": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+          "random_forest": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+          "hist_gradient_boosting": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+          "lightgbm": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+          "xgboost": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491"
+        }
+      },
+      "message": "All Optuna studies verified on TrainView hash"
+    },
+    {
+      "gate_id": "G_BUDGET_RESPECTED",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "trial_counts": {
+          "logistic_regression": 20,
+          "random_forest": 20,
+          "hist_gradient_boosting": 20,
+          "lightgbm": 20,
+          "xgboost": 20
+        },
+        "budget": 20
+      },
+      "message": "Optuna trial budgets respected"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

@@ -1,0 +1,10 @@
+{
+  "stage": "S06_tuning",
+  "attempt": 0,
+  "diagnosis": "Stage S06_tuning passed all BLOCK gates and anti-reward-hacking invariants.",
+  "lessons": [
+    "Tuned 5 model families via inner-3-fold Optuna TPE (budget <= 20 trials each)."
+  ],
+  "next_action": "PROCEED",
+  "revision": null
+}

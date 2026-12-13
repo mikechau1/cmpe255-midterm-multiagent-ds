@@ -1,0 +1,47 @@
+{
+  "dropped_features": [
+    "education",
+    "fnlwgt"
+  ],
+  "drop_justification": {
+    "education": "Exact 1:1 redundant encoding of education-num confirmed on TrainView",
+    "fnlwgt": "Census sampling weight with near-zero train mutual information"
+  },
+  "core_numeric": [
+    "age",
+    "education-num",
+    "hours-per-week"
+  ],
+  "capital_numeric": [
+    "capital-gain",
+    "capital-loss"
+  ],
+  "categorical": [
+    "workclass",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country"
+  ],
+  "retained_features": [
+    "age",
+    "education-num",
+    "hours-per-week",
+    "capital-gain",
+    "capital-loss",
+    "workclass",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country"
+  ],
+  "checked_pipelines": [
+    "logistic_regression",
+    "hist_gradient_boosting"
+  ],
+  "all_pipelines_valid": true
+}

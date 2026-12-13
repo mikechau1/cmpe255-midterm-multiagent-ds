@@ -1,0 +1,43 @@
+{
+  "stage": "S06_tuning",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/tables/tuning_trials.csv",
+      "sha256": "42c1bfe616ff16f3851c249343041d9d6f252163f9e4a9e9d356b35928acb714",
+      "kind": "table"
+    },
+    {
+      "path": "artifacts/tables/best_params.json",
+      "sha256": "46453d129c15aa36c7bbdce93c341ee74b0524033f1b8f36ed2893bb76cbe7e1",
+      "kind": "json"
+    }
+  ],
+  "metrics": {
+    "logistic_regression_inner_roc_auc": 0.907676,
+    "random_forest_inner_roc_auc": 0.91893,
+    "hist_gradient_boosting_inner_roc_auc": 0.926973,
+    "lightgbm_inner_roc_auc": 0.927968,
+    "xgboost_inner_roc_auc": 0.926924
+  },
+  "notes": [
+    "Tuned 5 model families via inner-3-fold Optuna TPE (budget <= 20 trials each)."
+  ],
+  "data": {
+    "study_train_hashes": {
+      "logistic_regression": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+      "random_forest": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+      "hist_gradient_boosting": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+      "lightgbm": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+      "xgboost": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491"
+    },
+    "trial_counts": {
+      "logistic_regression": 20,
+      "random_forest": 20,
+      "hist_gradient_boosting": 20,
+      "lightgbm": 20,
+      "xgboost": 20
+    },
+    "max_trials": 20
+  }
+}

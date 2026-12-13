@@ -1,0 +1,53 @@
+agents:
+  Supervisor:
+    role: "Routes stage tasks to specialist agents"
+    skills: ["ds-orchestration"]
+  StageOrchestrator:
+    role: "Executes fixed stage DAG with plan-execute-review-audit-reflect loop"
+    skills: ["ds-orchestration"]
+  Planner:
+    role: "Builds StagePlan from skill procedure and CBR retrieved cases"
+    skills: ["experiment-memory-cbr"]
+  DataAuditor:
+    role: "Deterministic data acquisition, schema auditing, stratified split, vault sealing"
+    skills: ["data-acquisition-audit", "leakage-safe-splitting"]
+  EDAAgent:
+    role: "Train-only exploratory data analysis and visualization"
+    skills: ["eda-visualization"]
+  FeatureEngineer:
+    role: "Leakage-safe ColumnTransformer and Pipeline specification"
+    skills: ["feature-pipeline"]
+  Modeler:
+    role: "Baselines and inner-CV Optuna hyperparameter tuning"
+    skills: ["modeling-baselines-tuning"]
+  Evaluator:
+    role: "Outer-CV OOF evaluation, calibration, threshold optimization, selection, slices"
+    skills: ["evaluation-calibration", "fairness-slice-diagnostics"]
+  AntiRewardHackingAuditor:
+    role: "Independent veto verifying mechanical anti-leakage invariants and negative controls"
+    skills: ["anti-reward-hacking-audit"]
+  CriteriaChecker:
+    role: "Executes skill verification gates and artifact contract checks"
+    skills: ["ds-orchestration"]
+  StageReflector:
+    role: "Diagnoses stage outcomes, writes CBR lessons, and decides PROCEED/RETRY/HALT"
+    skills: ["stage-reflection", "experiment-memory-cbr"]
+  HoldoutAgent:
+    role: "Sole holder of HoldoutAccessToken; unseals hold-out once and issues certificate"
+    skills: ["honest-holdout", "fairness-slice-diagnostics"]
+  Reporter:
+    role: "Generates traceable markdown report from verified artifacts"
+    skills: ["reporting"]
+
+stage_dag:
+  - {id: "S01_acquire_audit", agent: "DataAuditor", skill: "data-acquisition-audit"}
+  - {id: "S02_split_seal", agent: "DataAuditor", skill: "leakage-safe-splitting"}
+  - {id: "S03_eda", agent: "EDAAgent", skill: "eda-visualization"}
+  - {id: "S04_feature_pipeline", agent: "FeatureEngineer", skill: "feature-pipeline"}
+  - {id: "S05_baselines", agent: "Modeler", skill: "modeling-baselines-tuning"}
+  - {id: "S06_tuning", agent: "Modeler", skill: "modeling-baselines-tuning"}
+  - {id: "S07_oof_eval", agent: "Evaluator", skill: "evaluation-calibration"}
+  - {id: "S08_pre_unseal_audit", agent: "AntiRewardHackingAuditor", skill: "anti-reward-hacking-audit"}
+  - {id: "S09_holdout_unseal", agent: "HoldoutAgent", skill: "honest-holdout"}
+  - {id: "S10_report", agent: "Reporter", skill: "reporting"}
+  - {id: "S11_final_audit", agent: "AntiRewardHackingAuditor", skill: "anti-reward-hacking-audit"}

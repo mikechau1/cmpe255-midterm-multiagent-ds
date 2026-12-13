@@ -1,0 +1,35 @@
+{
+  "stage": "S04_feature_pipeline",
+  "objective": "Construct deterministic, fold-safe `ColumnTransformer` preprocessing specs (`linear` and `tree` variants) wrapped inside `sklearn.pipeline.Pipeline`, drop EDA-justified redundant/weight columns (`education`, `fnlwgt`), and run an in-fold univariate leakage screen across all features.",
+  "steps": [
+    {
+      "tool": "features.build_preprocessor",
+      "params": {},
+      "rationale": "Construct linear & tree ColumnTransformer pipelines dropping education and fnlwgt",
+      "skill": "feature-pipeline",
+      "needs_reference": "references/columntransformer_patterns.md"
+    },
+    {
+      "tool": "features.single_feature_screen",
+      "params": {},
+      "rationale": "Run in-fold univariate ROC-AUC leakage screen across retained features",
+      "skill": "feature-pipeline",
+      "needs_reference": "references/columntransformer_patterns.md"
+    }
+  ],
+  "success_gates": [
+    "G_PIPELINE_ONLY",
+    "G_NO_TARGET_IN_X",
+    "G_SINGLE_FEATURE_AUC"
+  ],
+  "retrieved_cases": [
+    "seed-004",
+    "seed-005",
+    "seed-003"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "feature_spec",
+    "single_feature_screen"
+  ]
+}

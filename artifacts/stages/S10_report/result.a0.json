@@ -1,0 +1,22 @@
+{
+  "stage": "S10_report",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "reports/final_report.md",
+      "sha256": "2fdff5d0d855e04e2c8c25fa3796725fb050731b8a4530f1588f5a70b9a1746d",
+      "kind": "report"
+    }
+  ],
+  "metrics": {
+    "traced_metrics_count": 29.0
+  },
+  "notes": [
+    "Rendered 18-section report to reports/final_report.md (29 artifact-traced metrics)."
+  ],
+  "data": {
+    "traced_metrics_count": 29,
+    "untraced_placeholders": [],
+    "missing_report_sections": []
+  }
+}

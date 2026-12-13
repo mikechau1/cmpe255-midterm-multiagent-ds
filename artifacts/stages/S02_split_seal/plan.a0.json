@@ -1,0 +1,36 @@
+{
+  "stage": "S02_split_seal",
+  "objective": "Partition the deduplicated dataset into a stratified 80/20 train/hold-out split using the pre-registered random seed, cryptographically hash both splits, seal the hold-out rows into `HoldoutVault`, and return only `TrainView` to all downstream agents.",
+  "steps": [
+    {
+      "tool": "split.make",
+      "params": {},
+      "rationale": "Create stratified 80/20 split with pre-registered seed and check zero row-hash overlap",
+      "skill": "leakage-safe-splitting",
+      "needs_reference": null
+    },
+    {
+      "tool": "vault.seal",
+      "params": {},
+      "rationale": "Seal hold-out rows into HoldoutVault and expose TrainView only downstream",
+      "skill": "leakage-safe-splitting",
+      "needs_reference": null
+    }
+  ],
+  "success_gates": [
+    "G_SPLIT_STRATIFIED",
+    "G_DISJOINT_IDX",
+    "G_DISJOINT_ROWHASH",
+    "G_VAULT_SEALED"
+  ],
+  "retrieved_cases": [
+    "seed-002",
+    "seed-014",
+    "seed-011"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "split_manifest",
+    "vault_state"
+  ]
+}

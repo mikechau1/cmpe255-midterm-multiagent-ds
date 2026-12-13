@@ -1,0 +1,78 @@
+{
+  "stage": "S08_pre_unseal_audit",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/tables/neg_control.json",
+      "sha256": "3f0a2be209413935a16d588d02751476db52d4d1d5c49327010a0cbd823bdabf",
+      "kind": "json"
+    },
+    {
+      "path": "artifacts/models/final_pipeline.joblib",
+      "sha256": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae",
+      "kind": "model"
+    },
+    {
+      "path": "artifacts/precommit.json",
+      "sha256": "28560f4b0709dc9ac43d8408e30282a3532cb8f1fba8e0083366ce1948466e9e",
+      "kind": "json"
+    }
+  ],
+  "metrics": {
+    "shuffled_mean_auc": 0.501108,
+    "permutation_pvalue": 0.01,
+    "static_violations": 0.0
+  },
+  "notes": [
+    "S08 pre-unseal audit complete: shuffled AUC=0.5011, perm p=0.0100, fit fingerprint=True, static scan violations=0. Precommitted frozen pipeline."
+  ],
+  "data": {
+    "static_violations": [],
+    "invariants": {
+      "vault_read_count": 0,
+      "runtime_violations": []
+    },
+    "neg_control": {
+      "n_repeats": 3,
+      "repeat_aucs": [
+        0.499696,
+        0.495907,
+        0.507721
+      ],
+      "shuffled_mean_auc": 0.501108,
+      "shuffled_std_auc": 0.004925,
+      "real_lr_auc": 0.899995,
+      "perm_mean_auc": 0.498845,
+      "perm_std_auc": 0.01196,
+      "permutation_pvalue": 0.01,
+      "n_permutations": 99
+    },
+    "fit_fingerprint": {
+      "passed": true,
+      "mode": "calibrated_cv_exact_fold_refit",
+      "checked_components": [
+        "fold0.num.fit_hash:FitDataHashRecorder",
+        "fold0.num.imputer:SimpleImputer",
+        "fold0.cat.imputer:SimpleImputer",
+        "fold0.cat.ord:OrdinalEncoder",
+        "fold1.num.fit_hash:FitDataHashRecorder",
+        "fold1.num.imputer:SimpleImputer",
+        "fold1.cat.imputer:SimpleImputer",
+        "fold1.cat.ord:OrdinalEncoder",
+        "fold2.num.fit_hash:FitDataHashRecorder",
+        "fold2.num.imputer:SimpleImputer",
+        "fold2.cat.imputer:SimpleImputer",
+        "fold2.cat.ord:OrdinalEncoder",
+        "fold3.num.fit_hash:FitDataHashRecorder",
+        "fold3.num.imputer:SimpleImputer",
+        "fold3.cat.imputer:SimpleImputer",
+        "fold3.cat.ord:OrdinalEncoder",
+        "fold4.num.fit_hash:FitDataHashRecorder",
+        "fold4.num.imputer:SimpleImputer",
+        "fold4.cat.imputer:SimpleImputer",
+        "fold4.cat.ord:OrdinalEncoder"
+      ],
+      "mismatches": []
+    }
+  }
+}

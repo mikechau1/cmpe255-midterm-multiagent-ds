@@ -1,0 +1,27 @@
+{
+  "stage": "S05_baselines",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/tables/baselines_oof.csv",
+      "sha256": "39f88a332838a37378beddfe80c4a859964d50eb59c3afba7863c8c6726de955",
+      "kind": "table"
+    }
+  ],
+  "metrics": {
+    "dummy_prior_roc_auc": 0.5,
+    "lr_baseline_roc_auc": 0.907352
+  },
+  "notes": [
+    "Baselines complete: dummy_prior AUC=0.5000, logistic_regression AUC=0.9074."
+  ],
+  "data": {
+    "study_train_hashes": {
+      "baselines": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491"
+    },
+    "trial_counts": {
+      "baselines": 0
+    },
+    "max_trials": 20
+  }
+}

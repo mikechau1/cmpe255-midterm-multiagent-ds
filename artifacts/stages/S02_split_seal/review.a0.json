@@ -1,0 +1,47 @@
+{
+  "stage": "S02_split_seal",
+  "gates": [
+    {
+      "gate_id": "G_SPLIT_STRATIFIED",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "pos_rate_train": 0.239419,
+        "pos_rate_test": 0.239393,
+        "abs_diff": 2.5999999999998247e-05,
+        "max_diff": 0.005
+      },
+      "message": "Stratification diff 0.00003 < 0.005"
+    },
+    {
+      "gate_id": "G_DISJOINT_IDX",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "index_overlap": 0
+      },
+      "message": "Train/test indices disjoint"
+    },
+    {
+      "gate_id": "G_DISJOINT_ROWHASH",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "row_hash_overlap": 0
+      },
+      "message": "Zero train/test row-hash overlap"
+    },
+    {
+      "gate_id": "G_VAULT_SEALED",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "sealed": true,
+        "read_count": 0
+      },
+      "message": "HoldoutVault sealed with 0 reads"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

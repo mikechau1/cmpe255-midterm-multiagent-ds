@@ -1,0 +1,13 @@
+feature,univariate_in_fold_roc_auc
+relationship,0.779281
+marital-status,0.769853
+education-num,0.714157
+occupation,0.70134
+age,0.681563
+hours-per-week,0.670643
+sex,0.617671
+capital-gain,0.5894
+workclass,0.569749
+race,0.537374
+capital-loss,0.533306
+native-country,0.515006

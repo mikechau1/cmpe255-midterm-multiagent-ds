@@ -1,0 +1,69 @@
+{
+  "run_id": "full-s255",
+  "split_manifest_sha256": "86a536350fff8d5953ed94efb4810e6fc58c401d58a4dc012863dc63c0eaaa0c",
+  "precommit_sha256": "28560f4b0709dc9ac43d8408e30282a3532cb8f1fba8e0083366ce1948466e9e",
+  "pipeline_sha256": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae",
+  "test_file_sha256": "b2420bc5724fae69ed12752439b4a53fb5e0574d6cbf400f803d40783864c3a9",
+  "unseal_step": 69,
+  "read_count": 1,
+  "selected_model": "hist_gradient_boosting",
+  "calibration_method": "sigmoid",
+  "threshold": {
+    "value": 0.375,
+    "source": "oof",
+    "strategy": "f1_max",
+    "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+    "oof_f1": 0.726644,
+    "youden_j_threshold": 0.2347
+  },
+  "test_metrics": {
+    "roc_auc": 0.930256,
+    "pr_auc": 0.834531,
+    "f1": 0.734436,
+    "balanced_accuracy": 0.833591,
+    "accuracy": 0.866673,
+    "mcc": 0.646922,
+    "log_loss": 0.273904,
+    "brier_score": 0.086371,
+    "ece": 0.00853
+  },
+  "cv_metrics": {
+    "roc_auc": 0.927877,
+    "pr_auc": 0.825659,
+    "f1": 0.726644,
+    "balanced_accuracy": 0.828683,
+    "accuracy": 0.862369,
+    "mcc": 0.636331,
+    "log_loss": 0.278427,
+    "brier_score": 0.088592,
+    "ece": 0.005202
+  },
+  "gap": {
+    "cv_roc_auc_mean": 0.927712,
+    "cv_roc_auc_std": 0.003549,
+    "test_roc_auc": 0.930256,
+    "signed_diff_test_minus_cv": 0.002544,
+    "abs_gap": 0.002544,
+    "tolerance": 0.02,
+    "within_tolerance": true
+  },
+  "neg_control": {
+    "n_repeats": 3,
+    "repeat_aucs": [
+      0.499696,
+      0.495907,
+      0.507721
+    ],
+    "shuffled_mean_auc": 0.501108,
+    "shuffled_std_auc": 0.004925,
+    "real_lr_auc": 0.899995,
+    "perm_mean_auc": 0.498845,
+    "perm_std_auc": 0.01196,
+    "permutation_pvalue": 0.01,
+    "n_permutations": 99
+  },
+  "warnings": [
+    "[S07_oof_eval] G_MIN_SLICE_N WARN: Small slices suppressed (n < threshold): [{'slice_col': 'marital-status', 'group': 'Married-AF-spouse', 'n': 28}]"
+  ],
+  "ledger_unseals_for_split": 1
+}

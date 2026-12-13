@@ -1,0 +1,26 @@
+{
+  "stage": "S10_report",
+  "objective": "Synthesize all verified artifacts, cryptographic hashes, tables, figures, audit results, fairness diagnostics, CBR lessons, and limitations into `reports/final_report.md` with strict artifact traceability.",
+  "steps": [
+    {
+      "tool": "report.render",
+      "params": {},
+      "rationale": "Render 18-section final_report.md strictly from verified artifact files",
+      "skill": "reporting",
+      "needs_reference": "references/report_template.md"
+    }
+  ],
+  "success_gates": [
+    "G_REPORT_NUMBERS_TRACEABLE",
+    "G_REPORT_SECTIONS"
+  ],
+  "retrieved_cases": [
+    "seed-015",
+    "run-full-s255-S03_eda-a0",
+    "run-full-s255-S09_holdout_unseal-a0"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "final_report"
+  ]
+}

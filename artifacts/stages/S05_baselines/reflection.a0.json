@@ -1,0 +1,10 @@
+{
+  "stage": "S05_baselines",
+  "attempt": 0,
+  "diagnosis": "Stage S05_baselines passed all BLOCK gates and anti-reward-hacking invariants.",
+  "lessons": [
+    "Baselines complete: dummy_prior AUC=0.5000, logistic_regression AUC=0.9074."
+  ],
+  "next_action": "PROCEED",
+  "revision": null
+}

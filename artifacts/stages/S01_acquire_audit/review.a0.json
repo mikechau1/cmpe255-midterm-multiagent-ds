@@ -1,0 +1,52 @@
+{
+  "stage": "S01_acquire_audit",
+  "gates": [
+    {
+      "gate_id": "G_CHECKSUMS",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "checksums": {
+          "adult.data": "b003a07d546385e1c2a2558a08ffd71404425a3046a3d1c3f6f3fea6ca224bac",
+          "adult.test": "f06d8bb5cedbe624929804fb3bfb2666e70d7a38b496843600ec65fd0ab23332",
+          "adult.names": "57dba393cd38418c51295f54424d025a8994338d34e9128b64ceb79dbda0d01c"
+        }
+      },
+      "message": "Raw file SHA-256 checksums verified"
+    },
+    {
+      "gate_id": "G_SCHEMA",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "n_rows": 48790,
+        "n_cols": 15
+      },
+      "message": "Dataset schema validated"
+    },
+    {
+      "gate_id": "G_LABEL_BINARY",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "unique_labels": [
+          0,
+          1
+        ]
+      },
+      "message": "Binary target {0, 1} confirmed"
+    },
+    {
+      "gate_id": "G_DEDUP_DONE",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "dropped_duplicates": 52,
+        "remaining_exact_duplicates": 0
+      },
+      "message": "Exact duplicates removed"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

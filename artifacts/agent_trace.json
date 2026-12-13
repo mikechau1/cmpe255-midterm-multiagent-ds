@@ -1,0 +1,4125 @@
+{
+  "run_manifest": {
+    "run_id": "full-s255",
+    "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+    "data_sha256": "95ed6f33ed1ec83031735a9395a238cd6cd2b441adc8585b5a547bce7e0b68e8",
+    "skills": [
+      {
+        "name": "anti-reward-hacking-audit",
+        "version": "1.0.0",
+        "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+      },
+      {
+        "name": "data-acquisition-audit",
+        "version": "1.0.0",
+        "sha256": "4a6c8bdbd6cd273979d6120779cf42e2641de22a0de85a863a675004835018ec"
+      },
+      {
+        "name": "ds-orchestration",
+        "version": "1.0.0",
+        "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+      },
+      {
+        "name": "eda-visualization",
+        "version": "1.0.0",
+        "sha256": "a66c536861ab338985fd7ea98b0130c6ebaf83c63d648619cddf0bb0a88619f2"
+      },
+      {
+        "name": "evaluation-calibration",
+        "version": "1.0.0",
+        "sha256": "5b2961e2b0e22e65e81826c7d6f0b002baa793c277c3ef92cfc03265f85ed82a"
+      },
+      {
+        "name": "experiment-memory-cbr",
+        "version": "1.0.0",
+        "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+      },
+      {
+        "name": "fairness-slice-diagnostics",
+        "version": "1.0.0",
+        "sha256": "b8b34e71792720ec41179156eecddd4be5e4aebd22c42c585c61ae491bc6c12d"
+      },
+      {
+        "name": "feature-pipeline",
+        "version": "1.0.0",
+        "sha256": "8f2aedca49e2994a7bbd125ed8d9a7a31d526e884dac19ff064721946756854d"
+      },
+      {
+        "name": "honest-holdout",
+        "version": "1.0.0",
+        "sha256": "57a53e963c16876985d60e992d1d05c6b9a0f11f20919071124ec3b48d1416c2"
+      },
+      {
+        "name": "leakage-safe-splitting",
+        "version": "1.0.0",
+        "sha256": "2857fbacaa455b35a0267ac50f5918e17884469ed6878f58b1fb53d74678ad34"
+      },
+      {
+        "name": "modeling-baselines-tuning",
+        "version": "1.0.0",
+        "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+      },
+      {
+        "name": "reporting",
+        "version": "1.0.0",
+        "sha256": "14e2fe2f2c31614e4687a97dd83df3db514177e97c3eb43a6c4458c5bdc22efa"
+      },
+      {
+        "name": "stage-reflection",
+        "version": "1.0.0",
+        "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+      }
+    ],
+    "stage_status": {
+      "S01_acquire_audit": "DONE",
+      "S02_split_seal": "DONE",
+      "S03_eda": "DONE",
+      "S04_feature_pipeline": "DONE",
+      "S05_baselines": "DONE",
+      "S06_tuning": "DONE",
+      "S07_oof_eval": "DONE",
+      "S08_pre_unseal_audit": "DONE",
+      "S09_holdout_unseal": "DONE",
+      "S10_report": "DONE",
+      "S11_final_audit": "DONE"
+    }
+  },
+  "trace_digest": "5b56214bff8e0e731cb898d5243e57f428041e4a3cbbb0126f89d09201817ce4",
+  "message_count": 89,
+  "messages": [
+    {
+      "id": "msg-00001",
+      "step": 1,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "Supervisor",
+      "recipient": "DataAuditor",
+      "type": "TASK",
+      "stage": "S01_acquire_audit",
+      "payload": {
+        "specialist": "DataAuditor",
+        "skill": "data-acquisition-audit",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00002",
+      "step": 2,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S01_acquire_audit",
+      "payload": {
+        "stage": "S01_acquire_audit",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "data-acquisition-audit",
+          "version": "1.0.0",
+          "sha256": "4a6c8bdbd6cd273979d6120779cf42e2641de22a0de85a863a675004835018ec"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00003",
+      "step": 3,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S01_acquire_audit",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-001",
+            "source": "seed",
+            "score": 0.627494,
+            "lesson": "Apply strictly stateless row-wise parsing and exact deduplication before splitting so identical rows cannot leak across train and hold-out."
+          },
+          {
+            "case_id": "seed-013",
+            "source": "seed",
+            "score": 0.308769,
+            "lesson": "A shuffled-label negative control returning AUC in [0.45, 0.55] combined with exact X_train preprocessing fingerprinting catches leakage that code inspection alone can miss."
+          },
+          {
+            "case_id": "seed-008",
+            "source": "seed",
+            "score": 0.303179,
+            "lesson": "Constraining RandomForest max_depth and min_samples_leaf prevents leaf memorization and improves log-loss and calibration."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00004",
+      "step": 4,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "Planner",
+      "recipient": "DataAuditor",
+      "type": "PLAN",
+      "stage": "S01_acquire_audit",
+      "payload": {
+        "stage": "S01_acquire_audit",
+        "objective": "Load the UCI Adult Income dataset strictly from committed local raw files with cryptographic integrity checks, apply only row-wise stateless normalization, remove exact duplicate rows to prevent split leakage, and produce an initial dataset audit.",
+        "steps": [
+          {
+            "tool": "data.load",
+            "params": {},
+            "rationale": "Load committed UCI Adult raw files, verify SHA-256 checksums, apply stateless allowlist, dedupe",
+            "skill": "data-acquisition-audit",
+            "needs_reference": null
+          },
+          {
+            "tool": "data.profile",
+            "params": {},
+            "rationale": "Profile schema, missingness, duplicate count, and class balance",
+            "skill": "data-acquisition-audit",
+            "needs_reference": null
+          }
+        ],
+        "success_gates": [
+          "G_CHECKSUMS",
+          "G_SCHEMA",
+          "G_LABEL_BINARY",
+          "G_DEDUP_DONE"
+        ],
+        "retrieved_cases": [
+          "seed-001",
+          "seed-013",
+          "seed-008"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "data_audit"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "data-acquisition-audit",
+          "version": "1.0.0",
+          "sha256": "4a6c8bdbd6cd273979d6120779cf42e2641de22a0de85a863a675004835018ec"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00005",
+      "step": 5,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "DataAuditor",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S01_acquire_audit",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "n_rows": 48790.0,
+          "dropped_duplicates": 52.0,
+          "positive_rate": 0.239414
+        },
+        "notes": [
+          "Loaded 48790 deduplicated rows from verified local UCI Adult files (dropped 52 exact duplicates)."
+        ],
+        "artifact_count": 1
+      },
+      "skill_refs": [
+        {
+          "name": "data-acquisition-audit",
+          "version": "1.0.0",
+          "sha256": "4a6c8bdbd6cd273979d6120779cf42e2641de22a0de85a863a675004835018ec"
+        },
+        {
+          "name": "leakage-safe-splitting",
+          "version": "1.0.0",
+          "sha256": "2857fbacaa455b35a0267ac50f5918e17884469ed6878f58b1fb53d74678ad34"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00006",
+      "step": 6,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S01_acquire_audit",
+      "payload": {
+        "stage": "S01_acquire_audit",
+        "gates": [
+          {
+            "gate_id": "G_CHECKSUMS",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "checksums": {
+                "adult.data": "b003a07d546385e1c2a2558a08ffd71404425a3046a3d1c3f6f3fea6ca224bac",
+                "adult.test": "f06d8bb5cedbe624929804fb3bfb2666e70d7a38b496843600ec65fd0ab23332",
+                "adult.names": "57dba393cd38418c51295f54424d025a8994338d34e9128b64ceb79dbda0d01c"
+              }
+            },
+            "message": "Raw file SHA-256 checksums verified"
+          },
+          {
+            "gate_id": "G_SCHEMA",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "n_rows": 48790,
+              "n_cols": 15
+            },
+            "message": "Dataset schema validated"
+          },
+          {
+            "gate_id": "G_LABEL_BINARY",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "unique_labels": [
+                0,
+                1
+              ]
+            },
+            "message": "Binary target {0, 1} confirmed"
+          },
+          {
+            "gate_id": "G_DEDUP_DONE",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "dropped_duplicates": 52,
+              "remaining_exact_duplicates": 0
+            },
+            "message": "Exact duplicates removed"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "data-acquisition-audit",
+          "version": "1.0.0",
+          "sha256": "4a6c8bdbd6cd273979d6120779cf42e2641de22a0de85a863a675004835018ec"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00007",
+      "step": 7,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S01_acquire_audit",
+      "payload": {
+        "stage": "S01_acquire_audit",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S01_acquire_audit",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00008",
+      "step": 8,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S01_acquire_audit",
+      "payload": {
+        "stage": "S01_acquire_audit",
+        "attempt": 0,
+        "diagnosis": "Stage S01_acquire_audit passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Loaded 48790 deduplicated rows from verified local UCI Adult files (dropped 52 exact duplicates)."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00009",
+      "step": 9,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "Supervisor",
+      "recipient": "DataAuditor",
+      "type": "TASK",
+      "stage": "S02_split_seal",
+      "payload": {
+        "specialist": "DataAuditor",
+        "skill": "leakage-safe-splitting",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00010",
+      "step": 10,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S02_split_seal",
+      "payload": {
+        "stage": "S02_split_seal",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "leakage-safe-splitting",
+          "version": "1.0.0",
+          "sha256": "2857fbacaa455b35a0267ac50f5918e17884469ed6878f58b1fb53d74678ad34"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00011",
+      "step": 11,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S02_split_seal",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-002",
+            "source": "seed",
+            "score": 0.829058,
+            "lesson": "Stratified 80/20 splitting keeps class balance within 0.5pp and sealing hold-out rows into a single-read vault mechanically prevents accidental peeking."
+          },
+          {
+            "case_id": "seed-014",
+            "source": "seed",
+            "score": 0.587004,
+            "lesson": "Re-hash the frozen pipeline against precommit.json before unsealing the vault once, score without refitting, and report any CV-vs-test gap honestly without re-tuning."
+          },
+          {
+            "case_id": "seed-011",
+            "source": "seed",
+            "score": 0.583319,
+            "lesson": "The 1-SE parsimony rule picks the simplest model within one standard error of the top outer-CV mean, curbing overfitting to CV noise."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00012",
+      "step": 12,
+      "wall_time": "2026-12-13T17:12:15+00:00",
+      "sender": "Planner",
+      "recipient": "DataAuditor",
+      "type": "PLAN",
+      "stage": "S02_split_seal",
+      "payload": {
+        "stage": "S02_split_seal",
+        "objective": "Partition the deduplicated dataset into a stratified 80/20 train/hold-out split using the pre-registered random seed, cryptographically hash both splits, seal the hold-out rows into `HoldoutVault`, and return only `TrainView` to all downstream agents.",
+        "steps": [
+          {
+            "tool": "split.make",
+            "params": {},
+            "rationale": "Create stratified 80/20 split with pre-registered seed and check zero row-hash overlap",
+            "skill": "leakage-safe-splitting",
+            "needs_reference": null
+          },
+          {
+            "tool": "vault.seal",
+            "params": {},
+            "rationale": "Seal hold-out rows into HoldoutVault and expose TrainView only downstream",
+            "skill": "leakage-safe-splitting",
+            "needs_reference": null
+          }
+        ],
+        "success_gates": [
+          "G_SPLIT_STRATIFIED",
+          "G_DISJOINT_IDX",
+          "G_DISJOINT_ROWHASH",
+          "G_VAULT_SEALED"
+        ],
+        "retrieved_cases": [
+          "seed-002",
+          "seed-014",
+          "seed-011"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "split_manifest",
+          "vault_state"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "leakage-safe-splitting",
+          "version": "1.0.0",
+          "sha256": "2857fbacaa455b35a0267ac50f5918e17884469ed6878f58b1fb53d74678ad34"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00013",
+      "step": 13,
+      "wall_time": "2026-12-13T17:12:17+00:00",
+      "sender": "DataAuditor",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S02_split_seal",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "n_train": 39032.0,
+          "n_test": 9758.0,
+          "pos_rate_train": 0.239419,
+          "pos_rate_test": 0.239393
+        },
+        "notes": [
+          "Stratified 80/20 split sealed: 39032 train, 9758 hold-out (row-hash overlap=0). Raw full dataframe purged from memory."
+        ],
+        "artifact_count": 2
+      },
+      "skill_refs": [
+        {
+          "name": "data-acquisition-audit",
+          "version": "1.0.0",
+          "sha256": "4a6c8bdbd6cd273979d6120779cf42e2641de22a0de85a863a675004835018ec"
+        },
+        {
+          "name": "leakage-safe-splitting",
+          "version": "1.0.0",
+          "sha256": "2857fbacaa455b35a0267ac50f5918e17884469ed6878f58b1fb53d74678ad34"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00014",
+      "step": 14,
+      "wall_time": "2026-12-13T17:12:17+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S02_split_seal",
+      "payload": {
+        "stage": "S02_split_seal",
+        "gates": [
+          {
+            "gate_id": "G_SPLIT_STRATIFIED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "pos_rate_train": 0.239419,
+              "pos_rate_test": 0.239393,
+              "abs_diff": 2.5999999999998247e-05,
+              "max_diff": 0.005
+            },
+            "message": "Stratification diff 0.00003 < 0.005"
+          },
+          {
+            "gate_id": "G_DISJOINT_IDX",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "index_overlap": 0
+            },
+            "message": "Train/test indices disjoint"
+          },
+          {
+            "gate_id": "G_DISJOINT_ROWHASH",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "row_hash_overlap": 0
+            },
+            "message": "Zero train/test row-hash overlap"
+          },
+          {
+            "gate_id": "G_VAULT_SEALED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "sealed": true,
+              "read_count": 0
+            },
+            "message": "HoldoutVault sealed with 0 reads"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "leakage-safe-splitting",
+          "version": "1.0.0",
+          "sha256": "2857fbacaa455b35a0267ac50f5918e17884469ed6878f58b1fb53d74678ad34"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00015",
+      "step": 15,
+      "wall_time": "2026-12-13T17:12:17+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S02_split_seal",
+      "payload": {
+        "stage": "S02_split_seal",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S02_split_seal",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00016",
+      "step": 16,
+      "wall_time": "2026-12-13T17:12:17+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S02_split_seal",
+      "payload": {
+        "stage": "S02_split_seal",
+        "attempt": 0,
+        "diagnosis": "Stage S02_split_seal passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Stratified 80/20 split sealed: 39032 train, 9758 hold-out (row-hash overlap=0). Raw full dataframe purged from memory."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00017",
+      "step": 17,
+      "wall_time": "2026-12-13T17:12:17+00:00",
+      "sender": "Supervisor",
+      "recipient": "EDAAgent",
+      "type": "TASK",
+      "stage": "S03_eda",
+      "payload": {
+        "specialist": "EDAAgent",
+        "skill": "eda-visualization",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00018",
+      "step": 18,
+      "wall_time": "2026-12-13T17:12:17+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S03_eda",
+      "payload": {
+        "stage": "S03_eda",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "eda-visualization",
+          "version": "1.0.0",
+          "sha256": "a66c536861ab338985fd7ea98b0130c6ebaf83c63d648619cddf0bb0a88619f2"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00019",
+      "step": 19,
+      "wall_time": "2026-12-13T17:12:17+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S03_eda",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-003",
+            "source": "seed",
+            "score": 0.7804,
+            "lesson": "Train-only mutual information and crosstabs expose 1:1 redundant columns (education vs education-num) and uninformative sampling weights (fnlwgt) without touching hold-out."
+          },
+          {
+            "case_id": "seed-009",
+            "source": "seed",
+            "score": 0.537297,
+            "lesson": "On imbalanced binary datasets, report PR-AUC, MCC, Log-Loss, Brier, and ECE alongside ROC-AUC, and tune decision thresholds strictly on OOF probabilities."
+          },
+          {
+            "case_id": "seed-001",
+            "source": "seed",
+            "score": 0.525745,
+            "lesson": "Apply strictly stateless row-wise parsing and exact deduplication before splitting so identical rows cannot leak across train and hold-out."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00020",
+      "step": 20,
+      "wall_time": "2026-12-13T17:12:17+00:00",
+      "sender": "Planner",
+      "recipient": "EDAAgent",
+      "type": "PLAN",
+      "stage": "S03_eda",
+      "payload": {
+        "stage": "S03_eda",
+        "objective": "Explore distributions, missingness, feature redundancy, correlations, and mutual information strictly on `TrainView`, producing quantitative EDA tables and 9 clear matplotlib visualizations that directly inform feature engineering.",
+        "steps": [
+          {
+            "tool": "eda.summary",
+            "params": {},
+            "rationale": "Compute TrainView summary statistics, missingness, and education 1:1 redundancy",
+            "skill": "eda-visualization",
+            "needs_reference": null
+          },
+          {
+            "tool": "eda.mutual_info",
+            "params": {},
+            "rationale": "Compute seeded train-only mutual information ranking",
+            "skill": "eda-visualization",
+            "needs_reference": null
+          },
+          {
+            "tool": "plots.eda",
+            "params": {},
+            "rationale": "Render all 9 publication-quality EDA matplotlib figures strictly on TrainView",
+            "skill": "eda-visualization",
+            "needs_reference": null
+          }
+        ],
+        "success_gates": [
+          "G_EDA_TRAIN_ONLY",
+          "G_FIGURES_PRESENT"
+        ],
+        "retrieved_cases": [
+          "seed-003",
+          "seed-009",
+          "seed-001"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "eda_summary",
+          "fig_target_balance",
+          "fig_mutual_info"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "eda-visualization",
+          "version": "1.0.0",
+          "sha256": "a66c536861ab338985fd7ea98b0130c6ebaf83c63d648619cddf0bb0a88619f2"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00021",
+      "step": 21,
+      "wall_time": "2026-12-13T17:12:23+00:00",
+      "sender": "EDAAgent",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S03_eda",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "n_figures": 9.0,
+          "mi_fnlwgt": 0.034422,
+          "mi_relationship": 0.115182
+        },
+        "notes": [
+          "Train-only EDA complete (9 figures). Confirmed education<->education-num 1:1=True and fnlwgt MI=0.0344."
+        ],
+        "artifact_count": 10
+      },
+      "skill_refs": [
+        {
+          "name": "eda-visualization",
+          "version": "1.0.0",
+          "sha256": "a66c536861ab338985fd7ea98b0130c6ebaf83c63d648619cddf0bb0a88619f2"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00022",
+      "step": 22,
+      "wall_time": "2026-12-13T17:12:23+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S03_eda",
+      "payload": {
+        "stage": "S03_eda",
+        "gates": [
+          {
+            "gate_id": "G_EDA_TRAIN_ONLY",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected_train_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+              "used": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491"
+            },
+            "message": "EDA executed strictly on TrainView"
+          },
+          {
+            "gate_id": "G_FIGURES_PRESENT",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected_count": 9,
+              "missing": []
+            },
+            "message": "All 9 EDA figures generated"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "eda-visualization",
+          "version": "1.0.0",
+          "sha256": "a66c536861ab338985fd7ea98b0130c6ebaf83c63d648619cddf0bb0a88619f2"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00023",
+      "step": 23,
+      "wall_time": "2026-12-13T17:12:23+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S03_eda",
+      "payload": {
+        "stage": "S03_eda",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S03_eda",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00024",
+      "step": 24,
+      "wall_time": "2026-12-13T17:12:23+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S03_eda",
+      "payload": {
+        "stage": "S03_eda",
+        "attempt": 0,
+        "diagnosis": "Stage S03_eda passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Train-only EDA complete (9 figures). Confirmed education<->education-num 1:1=True and fnlwgt MI=0.0344."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00025",
+      "step": 25,
+      "wall_time": "2026-12-13T17:12:23+00:00",
+      "sender": "Supervisor",
+      "recipient": "FeatureEngineer",
+      "type": "TASK",
+      "stage": "S04_feature_pipeline",
+      "payload": {
+        "specialist": "FeatureEngineer",
+        "skill": "feature-pipeline",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00026",
+      "step": 26,
+      "wall_time": "2026-12-13T17:12:23+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S04_feature_pipeline",
+      "payload": {
+        "stage": "S04_feature_pipeline",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "feature-pipeline",
+          "version": "1.0.0",
+          "sha256": "8f2aedca49e2994a7bbd125ed8d9a7a31d526e884dac19ff064721946756854d"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00027",
+      "step": 27,
+      "wall_time": "2026-12-13T17:12:23+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S04_feature_pipeline",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-004",
+            "source": "seed",
+            "score": 0.765367,
+            "lesson": "High-cardinality categoricals inside CV must use in-pipeline OneHotEncoder(min_frequency) or OrdinalEncoder with unknown handling; out-of-fold target encoding leaks heavily."
+          },
+          {
+            "case_id": "seed-005",
+            "source": "seed",
+            "score": 0.752185,
+            "lesson": "Stateless log1p plus binary non-zero indicator inside ColumnTransformer stabilizes linear models on zero-inflated financial features without fitting across folds."
+          },
+          {
+            "case_id": "seed-003",
+            "source": "seed",
+            "score": 0.595934,
+            "lesson": "Train-only mutual information and crosstabs expose 1:1 redundant columns (education vs education-num) and uninformative sampling weights (fnlwgt) without touching hold-out."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00028",
+      "step": 28,
+      "wall_time": "2026-12-13T17:12:23+00:00",
+      "sender": "Planner",
+      "recipient": "FeatureEngineer",
+      "type": "PLAN",
+      "stage": "S04_feature_pipeline",
+      "payload": {
+        "stage": "S04_feature_pipeline",
+        "objective": "Construct deterministic, fold-safe `ColumnTransformer` preprocessing specs (`linear` and `tree` variants) wrapped inside `sklearn.pipeline.Pipeline`, drop EDA-justified redundant/weight columns (`education`, `fnlwgt`), and run an in-fold univariate leakage screen across all features.",
+        "steps": [
+          {
+            "tool": "features.build_preprocessor",
+            "params": {},
+            "rationale": "Construct linear & tree ColumnTransformer pipelines dropping education and fnlwgt",
+            "skill": "feature-pipeline",
+            "needs_reference": "references/columntransformer_patterns.md"
+          },
+          {
+            "tool": "features.single_feature_screen",
+            "params": {},
+            "rationale": "Run in-fold univariate ROC-AUC leakage screen across retained features",
+            "skill": "feature-pipeline",
+            "needs_reference": "references/columntransformer_patterns.md"
+          }
+        ],
+        "success_gates": [
+          "G_PIPELINE_ONLY",
+          "G_NO_TARGET_IN_X",
+          "G_SINGLE_FEATURE_AUC"
+        ],
+        "retrieved_cases": [
+          "seed-004",
+          "seed-005",
+          "seed-003"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "feature_spec",
+          "single_feature_screen"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "feature-pipeline",
+          "version": "1.0.0",
+          "sha256": "8f2aedca49e2994a7bbd125ed8d9a7a31d526e884dac19ff064721946756854d"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00029",
+      "step": 29,
+      "wall_time": "2026-12-13T17:12:25+00:00",
+      "sender": "FeatureEngineer",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S04_feature_pipeline",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "n_retained_features": 12.0,
+          "max_single_feature_auc": 0.779281
+        },
+        "notes": [
+          "Built linear & tree ColumnTransformer pipelines (12 features, dropped ['education', 'fnlwgt']). Max univariate in-fold AUC=0.7793 (relationship)."
+        ],
+        "artifact_count": 2
+      },
+      "skill_refs": [
+        {
+          "name": "feature-pipeline",
+          "version": "1.0.0",
+          "sha256": "8f2aedca49e2994a7bbd125ed8d9a7a31d526e884dac19ff064721946756854d"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00030",
+      "step": 30,
+      "wall_time": "2026-12-13T17:12:25+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S04_feature_pipeline",
+      "payload": {
+        "stage": "S04_feature_pipeline",
+        "gates": [
+          {
+            "gate_id": "G_PIPELINE_ONLY",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "checked_pipelines": [
+                "logistic_regression",
+                "hist_gradient_boosting"
+              ]
+            },
+            "message": "All preprocessors wrapped in Pipeline/ColumnTransformer"
+          },
+          {
+            "gate_id": "G_NO_TARGET_IN_X",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "forbidden_columns_present": []
+            },
+            "message": "Target column absent from feature matrix"
+          },
+          {
+            "gate_id": "G_SINGLE_FEATURE_AUC",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "max_feature": "relationship",
+              "max_auc": 0.779281,
+              "flagged_block": {},
+              "flagged_warn": {}
+            },
+            "message": "Max single-feature AUC 0.7793 (relationship) <= 0.98"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "feature-pipeline",
+          "version": "1.0.0",
+          "sha256": "8f2aedca49e2994a7bbd125ed8d9a7a31d526e884dac19ff064721946756854d"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00031",
+      "step": 31,
+      "wall_time": "2026-12-13T17:12:25+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S04_feature_pipeline",
+      "payload": {
+        "stage": "S04_feature_pipeline",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S04_feature_pipeline",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00032",
+      "step": 32,
+      "wall_time": "2026-12-13T17:12:25+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S04_feature_pipeline",
+      "payload": {
+        "stage": "S04_feature_pipeline",
+        "attempt": 0,
+        "diagnosis": "Stage S04_feature_pipeline passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Built linear & tree ColumnTransformer pipelines (12 features, dropped ['education', 'fnlwgt']). Max univariate in-fold AUC=0.7793 (relationship)."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00033",
+      "step": 33,
+      "wall_time": "2026-12-13T17:12:25+00:00",
+      "sender": "Supervisor",
+      "recipient": "Modeler",
+      "type": "TASK",
+      "stage": "S05_baselines",
+      "payload": {
+        "specialist": "Modeler",
+        "skill": "modeling-baselines-tuning",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00034",
+      "step": 34,
+      "wall_time": "2026-12-13T17:12:25+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S05_baselines",
+      "payload": {
+        "stage": "S05_baselines",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "modeling-baselines-tuning",
+          "version": "1.0.0",
+          "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00035",
+      "step": 35,
+      "wall_time": "2026-12-13T17:12:25+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S05_baselines",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-006",
+            "source": "seed",
+            "score": 0.864595,
+            "lesson": "Always benchmark DummyClassifier (prior & stratified) plus LogisticRegression first to verify signal quality and quantify complexity gains."
+          },
+          {
+            "case_id": "seed-007",
+            "source": "seed",
+            "score": 0.539956,
+            "lesson": "For boosters on <50k rows, seeded TPE over learning_rate 0.02-0.22 and num_leaves 15-127 with MedianPruner finds strong optima within 20-30 inner-CV trials."
+          },
+          {
+            "case_id": "run-full-s255-S02_split_seal-a0",
+            "source": "run",
+            "score": 0.535046,
+            "lesson": "Stratified 80/20 split sealed: 39032 train, 9758 hold-out (row-hash overlap=0). Raw full dataframe purged from memory."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00036",
+      "step": 36,
+      "wall_time": "2026-12-13T17:12:25+00:00",
+      "sender": "Planner",
+      "recipient": "Modeler",
+      "type": "PLAN",
+      "stage": "S05_baselines",
+      "payload": {
+        "stage": "S05_baselines",
+        "objective": "Benchmark naive and interpretable baselines (`DummyClassifier(prior)`, `DummyClassifier(stratified)`, `LogisticRegression`) prior to hyperparameter tuning, then tune candidate model families using seeded `TPESampler` Optuna strictly inside inner stratified cross-validation on `TrainView`.",
+        "steps": [
+          {
+            "tool": "models.train_baselines",
+            "params": {},
+            "rationale": "Evaluate Dummy (prior, stratified) and default LogisticRegression via outer CV",
+            "skill": "modeling-baselines-tuning",
+            "needs_reference": null
+          }
+        ],
+        "success_gates": [
+          "G_BASELINES_PRESENT",
+          "G_TUNING_TRAIN_ONLY",
+          "G_BUDGET_RESPECTED"
+        ],
+        "retrieved_cases": [
+          "seed-006",
+          "seed-007",
+          "run-full-s255-S02_split_seal-a0"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "baselines_oof",
+          "tuning_trials",
+          "best_params"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "modeling-baselines-tuning",
+          "version": "1.0.0",
+          "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00037",
+      "step": 37,
+      "wall_time": "2026-12-13T17:12:31+00:00",
+      "sender": "Modeler",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S05_baselines",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "dummy_prior_roc_auc": 0.5,
+          "lr_baseline_roc_auc": 0.907352
+        },
+        "notes": [
+          "Baselines complete: dummy_prior AUC=0.5000, logistic_regression AUC=0.9074."
+        ],
+        "artifact_count": 1
+      },
+      "skill_refs": [
+        {
+          "name": "modeling-baselines-tuning",
+          "version": "1.0.0",
+          "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00038",
+      "step": 38,
+      "wall_time": "2026-12-13T17:12:31+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S05_baselines",
+      "payload": {
+        "stage": "S05_baselines",
+        "gates": [
+          {
+            "gate_id": "G_BASELINES_PRESENT",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "present": [
+                "dummy_prior",
+                "dummy_stratified",
+                "logistic_regression"
+              ],
+              "missing": []
+            },
+            "message": "Required baselines (Dummy prior/stratified + LR) present"
+          },
+          {
+            "gate_id": "G_TUNING_TRAIN_ONLY",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "study_train_hashes": {
+                "baselines": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491"
+              }
+            },
+            "message": "All Optuna studies verified on TrainView hash"
+          },
+          {
+            "gate_id": "G_BUDGET_RESPECTED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "trial_counts": {
+                "baselines": 0
+              },
+              "budget": 20
+            },
+            "message": "Optuna trial budgets respected"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "modeling-baselines-tuning",
+          "version": "1.0.0",
+          "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00039",
+      "step": 39,
+      "wall_time": "2026-12-13T17:12:31+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S05_baselines",
+      "payload": {
+        "stage": "S05_baselines",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S05_baselines",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00040",
+      "step": 40,
+      "wall_time": "2026-12-13T17:12:31+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S05_baselines",
+      "payload": {
+        "stage": "S05_baselines",
+        "attempt": 0,
+        "diagnosis": "Stage S05_baselines passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Baselines complete: dummy_prior AUC=0.5000, logistic_regression AUC=0.9074."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00041",
+      "step": 41,
+      "wall_time": "2026-12-13T17:12:31+00:00",
+      "sender": "Supervisor",
+      "recipient": "Modeler",
+      "type": "TASK",
+      "stage": "S06_tuning",
+      "payload": {
+        "specialist": "Modeler",
+        "skill": "modeling-baselines-tuning",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00042",
+      "step": 42,
+      "wall_time": "2026-12-13T17:12:31+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S06_tuning",
+      "payload": {
+        "stage": "S06_tuning",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "modeling-baselines-tuning",
+          "version": "1.0.0",
+          "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00043",
+      "step": 43,
+      "wall_time": "2026-12-13T17:12:31+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S06_tuning",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-007",
+            "source": "seed",
+            "score": 0.737634,
+            "lesson": "For boosters on <50k rows, seeded TPE over learning_rate 0.02-0.22 and num_leaves 15-127 with MedianPruner finds strong optima within 20-30 inner-CV trials."
+          },
+          {
+            "case_id": "seed-008",
+            "source": "seed",
+            "score": 0.715232,
+            "lesson": "Constraining RandomForest max_depth and min_samples_leaf prevents leaf memorization and improves log-loss and calibration."
+          },
+          {
+            "case_id": "seed-006",
+            "source": "seed",
+            "score": 0.638487,
+            "lesson": "Always benchmark DummyClassifier (prior & stratified) plus LogisticRegression first to verify signal quality and quantify complexity gains."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00044",
+      "step": 44,
+      "wall_time": "2026-12-13T17:12:31+00:00",
+      "sender": "Planner",
+      "recipient": "Modeler",
+      "type": "PLAN",
+      "stage": "S06_tuning",
+      "payload": {
+        "stage": "S06_tuning",
+        "objective": "Benchmark naive and interpretable baselines (`DummyClassifier(prior)`, `DummyClassifier(stratified)`, `LogisticRegression`) prior to hyperparameter tuning, then tune candidate model families using seeded `TPESampler` Optuna strictly inside inner stratified cross-validation on `TrainView`.",
+        "steps": [
+          {
+            "tool": "tuning.optuna_search",
+            "params": {},
+            "rationale": "Run bounded seeded Optuna TPE tuning on inner CV folds strictly on TrainView",
+            "skill": "modeling-baselines-tuning",
+            "needs_reference": "references/search_spaces.md"
+          }
+        ],
+        "success_gates": [
+          "G_BASELINES_PRESENT",
+          "G_TUNING_TRAIN_ONLY",
+          "G_BUDGET_RESPECTED"
+        ],
+        "retrieved_cases": [
+          "seed-007",
+          "seed-008",
+          "seed-006"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "baselines_oof",
+          "tuning_trials",
+          "best_params"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "modeling-baselines-tuning",
+          "version": "1.0.0",
+          "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00045",
+      "step": 45,
+      "wall_time": "2026-12-13T17:19:58+00:00",
+      "sender": "Modeler",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S06_tuning",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "logistic_regression_inner_roc_auc": 0.907676,
+          "random_forest_inner_roc_auc": 0.91893,
+          "hist_gradient_boosting_inner_roc_auc": 0.926973,
+          "lightgbm_inner_roc_auc": 0.927968,
+          "xgboost_inner_roc_auc": 0.926924
+        },
+        "notes": [
+          "Tuned 5 model families via inner-3-fold Optuna TPE (budget <= 20 trials each)."
+        ],
+        "artifact_count": 2
+      },
+      "skill_refs": [
+        {
+          "name": "modeling-baselines-tuning",
+          "version": "1.0.0",
+          "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00046",
+      "step": 46,
+      "wall_time": "2026-12-13T17:19:58+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S06_tuning",
+      "payload": {
+        "stage": "S06_tuning",
+        "gates": [
+          {
+            "gate_id": "G_BASELINES_PRESENT",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "present": [
+                "dummy_prior",
+                "dummy_stratified",
+                "logistic_regression"
+              ],
+              "missing": []
+            },
+            "message": "Required baselines (Dummy prior/stratified + LR) present"
+          },
+          {
+            "gate_id": "G_TUNING_TRAIN_ONLY",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "study_train_hashes": {
+                "logistic_regression": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+                "random_forest": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+                "hist_gradient_boosting": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+                "lightgbm": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+                "xgboost": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491"
+              }
+            },
+            "message": "All Optuna studies verified on TrainView hash"
+          },
+          {
+            "gate_id": "G_BUDGET_RESPECTED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "trial_counts": {
+                "logistic_regression": 20,
+                "random_forest": 20,
+                "hist_gradient_boosting": 20,
+                "lightgbm": 20,
+                "xgboost": 20
+              },
+              "budget": 20
+            },
+            "message": "Optuna trial budgets respected"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "modeling-baselines-tuning",
+          "version": "1.0.0",
+          "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00047",
+      "step": 47,
+      "wall_time": "2026-12-13T17:19:58+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S06_tuning",
+      "payload": {
+        "stage": "S06_tuning",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S06_tuning",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00048",
+      "step": 48,
+      "wall_time": "2026-12-13T17:19:58+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S06_tuning",
+      "payload": {
+        "stage": "S06_tuning",
+        "attempt": 0,
+        "diagnosis": "Stage S06_tuning passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Tuned 5 model families via inner-3-fold Optuna TPE (budget <= 20 trials each)."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00049",
+      "step": 49,
+      "wall_time": "2026-12-13T17:19:58+00:00",
+      "sender": "Supervisor",
+      "recipient": "Evaluator",
+      "type": "TASK",
+      "stage": "S07_oof_eval",
+      "payload": {
+        "specialist": "Evaluator",
+        "skill": "evaluation-calibration",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00050",
+      "step": 50,
+      "wall_time": "2026-12-13T17:19:58+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S07_oof_eval",
+      "payload": {
+        "stage": "S07_oof_eval",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "evaluation-calibration",
+          "version": "1.0.0",
+          "sha256": "5b2961e2b0e22e65e81826c7d6f0b002baa793c277c3ef92cfc03265f85ed82a"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00051",
+      "step": 51,
+      "wall_time": "2026-12-13T17:19:58+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S07_oof_eval",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-011",
+            "source": "seed",
+            "score": 0.809941,
+            "lesson": "The 1-SE parsimony rule picks the simplest model within one standard error of the top outer-CV mean, curbing overfitting to CV noise."
+          },
+          {
+            "case_id": "seed-009",
+            "source": "seed",
+            "score": 0.741093,
+            "lesson": "On imbalanced binary datasets, report PR-AUC, MCC, Log-Loss, Brier, and ECE alongside ROC-AUC, and tune decision thresholds strictly on OOF probabilities."
+          },
+          {
+            "case_id": "seed-010",
+            "source": "seed",
+            "score": 0.731134,
+            "lesson": "Compare uncalibrated, sigmoid, and isotonic calibration via nested OOF Brier score; tree boosters on 30k+ rows are often well-calibrated or modestly improved by isotonic/sigmoid."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00052",
+      "step": 52,
+      "wall_time": "2026-12-13T17:19:58+00:00",
+      "sender": "Planner",
+      "recipient": "Evaluator",
+      "type": "PLAN",
+      "stage": "S07_oof_eval",
+      "payload": {
+        "stage": "S07_oof_eval",
+        "objective": "Evaluate every baseline and tuned model across all 9 pre-registered metrics using 5-fold outer OOF predictions (post-tuning), select the winning model via the pre-registered 1-SE parsimony rule, compare probability calibration methods via 5-fold OOF Brier score, derive the decision threshold strictly from OOF predictions, and run error, permutation importance, and fairness slice diagnostics.",
+        "steps": [
+          {
+            "tool": "eval.cv_oof",
+            "params": {},
+            "rationale": "Run outer stratified CV for all baselines and tuned models across all 9 metrics",
+            "skill": "evaluation-calibration",
+            "needs_reference": null
+          },
+          {
+            "tool": "eval.select_model",
+            "params": {},
+            "rationale": "Select winning model using pre-registered 1-SE parsimony rule",
+            "skill": "evaluation-calibration",
+            "needs_reference": null
+          },
+          {
+            "tool": "calib.compare",
+            "params": {},
+            "rationale": "Compare none/sigmoid/isotonic calibration via nested OOF Brier score",
+            "skill": "evaluation-calibration",
+            "needs_reference": null
+          },
+          {
+            "tool": "threshold.from_oof",
+            "params": {},
+            "rationale": "Derive OOF-only decision threshold maximizing F1 and hash OOF probabilities",
+            "skill": "evaluation-calibration",
+            "needs_reference": null
+          },
+          {
+            "tool": "eval.error_analysis",
+            "params": {},
+            "rationale": "Compute OOF confusion matrix and TP/TN/FP/FN error feature profile",
+            "skill": "evaluation-calibration",
+            "needs_reference": null
+          },
+          {
+            "tool": "eval.perm_importance",
+            "params": {},
+            "rationale": "Compute validation-fold permutation importance and plots",
+            "skill": "evaluation-calibration",
+            "needs_reference": null
+          },
+          {
+            "tool": "fairness.slice_metrics",
+            "params": {},
+            "rationale": "Compute subgroup TPR/FPR/AUC slices on OOF with min_slice_n suppression",
+            "skill": "evaluation-calibration",
+            "needs_reference": null
+          },
+          {
+            "tool": "fairness.ablation",
+            "params": {},
+            "rationale": "Run diagnostic OOF ablation excluding sex and race",
+            "skill": "evaluation-calibration",
+            "needs_reference": null
+          }
+        ],
+        "success_gates": [
+          "G_METRICS_COMPLETE",
+          "G_THRESHOLD_OOF",
+          "G_SELECTION_RULE",
+          "G_BEATS_DUMMY",
+          "G_SLICES_REPORTED",
+          "G_MIN_SLICE_N"
+        ],
+        "retrieved_cases": [
+          "seed-011",
+          "seed-009",
+          "seed-010"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "metrics_oof",
+          "selection",
+          "calibration_oof",
+          "slices_oof",
+          "fig_roc_pr_oof"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "evaluation-calibration",
+          "version": "1.0.0",
+          "sha256": "5b2961e2b0e22e65e81826c7d6f0b002baa793c277c3ef92cfc03265f85ed82a"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00053",
+      "step": 53,
+      "wall_time": "2026-12-13T17:21:44+00:00",
+      "sender": "Evaluator",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S07_oof_eval",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "selected_oof_roc_auc": 0.927712,
+          "selected_oof_pr_auc": 0.825499,
+          "selected_oof_brier": 0.088592,
+          "oof_threshold": 0.375
+        },
+        "notes": [
+          "Selected 'hist_gradient_boosting' via 1-SE rule (OOF ROC-AUC=0.9277, calibration='sigmoid', OOF threshold=0.3750)."
+        ],
+        "artifact_count": 14
+      },
+      "skill_refs": [
+        {
+          "name": "evaluation-calibration",
+          "version": "1.0.0",
+          "sha256": "5b2961e2b0e22e65e81826c7d6f0b002baa793c277c3ef92cfc03265f85ed82a"
+        },
+        {
+          "name": "fairness-slice-diagnostics",
+          "version": "1.0.0",
+          "sha256": "b8b34e71792720ec41179156eecddd4be5e4aebd22c42c585c61ae491bc6c12d"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00054",
+      "step": 54,
+      "wall_time": "2026-12-13T17:21:44+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S07_oof_eval",
+      "payload": {
+        "stage": "S07_oof_eval",
+        "gates": [
+          {
+            "gate_id": "G_METRICS_COMPLETE",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "missing": [],
+              "computed": [
+                "accuracy",
+                "balanced_accuracy",
+                "brier_score",
+                "ece",
+                "f1",
+                "log_loss",
+                "mcc",
+                "pr_auc",
+                "roc_auc"
+              ]
+            },
+            "message": "All pre-registered metrics computed"
+          },
+          {
+            "gate_id": "G_THRESHOLD_OOF",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "source": "oof",
+              "value": 0.375,
+              "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782"
+            },
+            "message": "Threshold derived strictly from OOF predictions"
+          },
+          {
+            "gate_id": "G_SELECTION_RULE",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "selected_model": "hist_gradient_boosting",
+              "rule": "one_se_simplest",
+              "primary_metric": "roc_auc",
+              "best_model": "lightgbm",
+              "best_mean": 0.928911,
+              "best_se": 0.001627,
+              "one_se_cutoff": 0.927284,
+              "eligible_models": [
+                "hist_gradient_boosting",
+                "lightgbm",
+                "xgboost"
+              ],
+              "selected_mean": 0.927712,
+              "selected_std": 0.003549,
+              "selected_calibration": "sigmoid",
+              "threshold": {
+                "value": 0.375,
+                "source": "oof",
+                "strategy": "f1_max",
+                "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+                "oof_f1": 0.726644,
+                "youden_j_threshold": 0.2347
+              },
+              "selected_oof_path": "artifacts/tables/oof_hist_gradient_boosting_selected.csv",
+              "cv_metrics_at_oof_threshold": {
+                "roc_auc": 0.927877,
+                "pr_auc": 0.825659,
+                "f1": 0.726644,
+                "balanced_accuracy": 0.828683,
+                "accuracy": 0.862369,
+                "mcc": 0.636331,
+                "log_loss": 0.278427,
+                "brier_score": 0.088592,
+                "ece": 0.005202
+              }
+            },
+            "message": "Model 'hist_gradient_boosting' selected via one_se_simplest"
+          },
+          {
+            "gate_id": "G_BEATS_DUMMY",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "selected_oof_auc": 0.927712,
+              "dummy_oof_auc": 0.5,
+              "margin": 0.05
+            },
+            "message": "Selected model (0.9277) beats Dummy (0.5000) by > 0.05"
+          },
+          {
+            "gate_id": "G_SLICES_REPORTED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "slice_groups": [
+                "sex",
+                "race",
+                "age_band",
+                "marital-status"
+              ]
+            },
+            "message": "Fairness/subgroup slices computed for ['sex', 'race', 'age_band', 'marital-status']"
+          },
+          {
+            "gate_id": "G_MIN_SLICE_N",
+            "passed": false,
+            "severity": "WARN",
+            "evidence": {
+              "suppressed_slices": [
+                {
+                  "slice_col": "marital-status",
+                  "group": "Married-AF-spouse",
+                  "n": 28
+                }
+              ]
+            },
+            "message": "Small slices suppressed (n < threshold): [{'slice_col': 'marital-status', 'group': 'Married-AF-spouse', 'n': 28}]"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "evaluation-calibration",
+          "version": "1.0.0",
+          "sha256": "5b2961e2b0e22e65e81826c7d6f0b002baa793c277c3ef92cfc03265f85ed82a"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00055",
+      "step": 55,
+      "wall_time": "2026-12-13T17:21:44+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S07_oof_eval",
+      "payload": {
+        "stage": "S07_oof_eval",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S07_oof_eval",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00056",
+      "step": 56,
+      "wall_time": "2026-12-13T17:21:44+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S07_oof_eval",
+      "payload": {
+        "stage": "S07_oof_eval",
+        "attempt": 0,
+        "diagnosis": "Stage S07_oof_eval passed all BLOCK gates and anti-reward-hacking invariants. Recorded 1 WARN notice(s).",
+        "lessons": [
+          "Selected 'hist_gradient_boosting' via 1-SE rule (OOF ROC-AUC=0.9277, calibration='sigmoid', OOF threshold=0.3750)."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00057",
+      "step": 57,
+      "wall_time": "2026-12-13T17:21:44+00:00",
+      "sender": "Supervisor",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "TASK",
+      "stage": "S08_pre_unseal_audit",
+      "payload": {
+        "specialist": "AntiRewardHackingAuditor",
+        "skill": "anti-reward-hacking-audit",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00058",
+      "step": 58,
+      "wall_time": "2026-12-13T17:21:44+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S08_pre_unseal_audit",
+      "payload": {
+        "stage": "S08_pre_unseal_audit",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00059",
+      "step": 59,
+      "wall_time": "2026-12-13T17:21:44+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S08_pre_unseal_audit",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-013",
+            "source": "seed",
+            "score": 0.851971,
+            "lesson": "A shuffled-label negative control returning AUC in [0.45, 0.55] combined with exact X_train preprocessing fingerprinting catches leakage that code inspection alone can miss."
+          },
+          {
+            "case_id": "seed-014",
+            "source": "seed",
+            "score": 0.574802,
+            "lesson": "Re-hash the frozen pipeline against precommit.json before unsealing the vault once, score without refitting, and report any CV-vs-test gap honestly without re-tuning."
+          },
+          {
+            "case_id": "seed-002",
+            "source": "seed",
+            "score": 0.554489,
+            "lesson": "Stratified 80/20 splitting keeps class balance within 0.5pp and sealing hold-out rows into a single-read vault mechanically prevents accidental peeking."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00060",
+      "step": 60,
+      "wall_time": "2026-12-13T17:21:44+00:00",
+      "sender": "Planner",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "PLAN",
+      "stage": "S08_pre_unseal_audit",
+      "payload": {
+        "stage": "S08_pre_unseal_audit",
+        "objective": "Serve as an independent veto before hold-out evaluation: verify zero leakage across code (AST scan), data splits, preprocessing fit fingerprints, vault state, and randomized-label negative controls, then seal `final_pipeline.joblib` and write cryptographic `precommit.json`.",
+        "steps": [
+          {
+            "tool": "audit.static_scan",
+            "params": {},
+            "rationale": "Run AST static leakage scan across src/dsagent",
+            "skill": "anti-reward-hacking-audit",
+            "needs_reference": null
+          },
+          {
+            "tool": "audit.run_invariants",
+            "params": {},
+            "rationale": "Verify zero vault reads, zero audit hook violations, and config hash pinning",
+            "skill": "anti-reward-hacking-audit",
+            "needs_reference": null
+          },
+          {
+            "tool": "controls.shuffled_label",
+            "params": {},
+            "rationale": "Run 3-seed shuffled-label negative control confirming AUC in [0.45, 0.55]",
+            "skill": "anti-reward-hacking-audit",
+            "needs_reference": null
+          },
+          {
+            "tool": "controls.permutation_test",
+            "params": {},
+            "rationale": "Run LR permutation_test_score confirming real signal p < 0.05",
+            "skill": "anti-reward-hacking-audit",
+            "needs_reference": null
+          },
+          {
+            "tool": "audit.fit_fingerprint",
+            "params": {},
+            "rationale": "Fit final estimator on TrainView and verify exact X_train preprocessing fingerprint",
+            "skill": "anti-reward-hacking-audit",
+            "needs_reference": null
+          },
+          {
+            "tool": "precommit.write",
+            "params": {},
+            "rationale": "Serialize final_pipeline.joblib and write cryptographic precommit.json",
+            "skill": "anti-reward-hacking-audit",
+            "needs_reference": null
+          }
+        ],
+        "success_gates": [
+          "G_NEG_CONTROL",
+          "G_IMPUTER_FINGERPRINT",
+          "G_STATIC_SCAN_CLEAN",
+          "G_NO_VAULT_ACCESS_YET"
+        ],
+        "retrieved_cases": [
+          "seed-013",
+          "seed-014",
+          "seed-002"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "final_pipeline",
+          "precommit",
+          "neg_control"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00061",
+      "step": 61,
+      "wall_time": "2026-12-13T17:22:07+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S08_pre_unseal_audit",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "shuffled_mean_auc": 0.501108,
+          "permutation_pvalue": 0.01,
+          "static_violations": 0.0
+        },
+        "notes": [
+          "S08 pre-unseal audit complete: shuffled AUC=0.5011, perm p=0.0100, fit fingerprint=True, static scan violations=0. Precommitted frozen pipeline."
+        ],
+        "artifact_count": 3
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00062",
+      "step": 62,
+      "wall_time": "2026-12-13T17:22:07+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S08_pre_unseal_audit",
+      "payload": {
+        "stage": "S08_pre_unseal_audit",
+        "gates": [
+          {
+            "gate_id": "G_NEG_CONTROL",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "shuffled_mean_auc": 0.501108,
+              "band": [
+                0.45,
+                0.55
+              ],
+              "permutation_pvalue": 0.01,
+              "p_max": 0.05
+            },
+            "message": "Negative control clean: shuffled AUC=0.5011 in [0.45,0.55], perm p=0.0100"
+          },
+          {
+            "gate_id": "G_IMPUTER_FINGERPRINT",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "passed": true,
+              "mode": "calibrated_cv_exact_fold_refit",
+              "checked_components": [
+                "fold0.num.fit_hash:FitDataHashRecorder",
+                "fold0.num.imputer:SimpleImputer",
+                "fold0.cat.imputer:SimpleImputer",
+                "fold0.cat.ord:OrdinalEncoder",
+                "fold1.num.fit_hash:FitDataHashRecorder",
+                "fold1.num.imputer:SimpleImputer",
+                "fold1.cat.imputer:SimpleImputer",
+                "fold1.cat.ord:OrdinalEncoder",
+                "fold2.num.fit_hash:FitDataHashRecorder",
+                "fold2.num.imputer:SimpleImputer",
+                "fold2.cat.imputer:SimpleImputer",
+                "fold2.cat.ord:OrdinalEncoder",
+                "fold3.num.fit_hash:FitDataHashRecorder",
+                "fold3.num.imputer:SimpleImputer",
+                "fold3.cat.imputer:SimpleImputer",
+                "fold3.cat.ord:OrdinalEncoder",
+                "fold4.num.fit_hash:FitDataHashRecorder",
+                "fold4.num.imputer:SimpleImputer",
+                "fold4.cat.imputer:SimpleImputer",
+                "fold4.cat.ord:OrdinalEncoder"
+              ],
+              "mismatches": []
+            },
+            "message": "Fitted preprocessing statistics match X_train-only recomputation"
+          },
+          {
+            "gate_id": "G_STATIC_SCAN_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "AST static leakage scan clean (0 violations)"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00063",
+      "step": 63,
+      "wall_time": "2026-12-13T17:22:07+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S08_pre_unseal_audit",
+      "payload": {
+        "stage": "S08_pre_unseal_audit",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S08_pre_unseal_audit",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          },
+          {
+            "gate_id": "G_NO_VAULT_ACCESS_YET",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 0
+            },
+            "message": "Zero hold-out vault accesses prior to S09"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00064",
+      "step": 64,
+      "wall_time": "2026-12-13T17:22:07+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S08_pre_unseal_audit",
+      "payload": {
+        "stage": "S08_pre_unseal_audit",
+        "attempt": 0,
+        "diagnosis": "Stage S08_pre_unseal_audit passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "S08 pre-unseal audit complete: shuffled AUC=0.5011, perm p=0.0100, fit fingerprint=True, static scan violations=0. Precommitted frozen pipeline."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00065",
+      "step": 65,
+      "wall_time": "2026-12-13T17:22:07+00:00",
+      "sender": "Supervisor",
+      "recipient": "HoldoutAgent",
+      "type": "TASK",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "specialist": "HoldoutAgent",
+        "skill": "honest-holdout",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00066",
+      "step": 66,
+      "wall_time": "2026-12-13T17:22:07+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "stage": "S09_holdout_unseal",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "honest-holdout",
+          "version": "1.0.0",
+          "sha256": "57a53e963c16876985d60e992d1d05c6b9a0f11f20919071124ec3b48d1416c2"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00067",
+      "step": 67,
+      "wall_time": "2026-12-13T17:22:07+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-014",
+            "source": "seed",
+            "score": 0.876825,
+            "lesson": "Re-hash the frozen pipeline against precommit.json before unsealing the vault once, score without refitting, and report any CV-vs-test gap honestly without re-tuning."
+          },
+          {
+            "case_id": "seed-011",
+            "source": "seed",
+            "score": 0.63276,
+            "lesson": "The 1-SE parsimony rule picks the simplest model within one standard error of the top outer-CV mean, curbing overfitting to CV noise."
+          },
+          {
+            "case_id": "seed-002",
+            "source": "seed",
+            "score": 0.564579,
+            "lesson": "Stratified 80/20 splitting keeps class balance within 0.5pp and sealing hold-out rows into a single-read vault mechanically prevents accidental peeking."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00068",
+      "step": 68,
+      "wall_time": "2026-12-13T17:22:07+00:00",
+      "sender": "Planner",
+      "recipient": "HoldoutAgent",
+      "type": "PLAN",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "stage": "S09_holdout_unseal",
+        "objective": "Perform the single, honest, auditable hold-out evaluation of the precommitted frozen pipeline using the OOF-derived threshold, compute test metrics and slice diagnostics, append to the cross-run hold-out ledger, and issue `holdout_certificate.json`.",
+        "steps": [
+          {
+            "tool": "vault.unseal",
+            "params": {},
+            "rationale": "Verify precommit hash and unseal HoldoutVault once with HoldoutAccessToken",
+            "skill": "honest-holdout",
+            "needs_reference": null
+          },
+          {
+            "tool": "eval.score_frozen",
+            "params": {},
+            "rationale": "Score frozen pipeline at OOF threshold without refitting and render hold-out curves",
+            "skill": "honest-holdout",
+            "needs_reference": null
+          },
+          {
+            "tool": "fairness.slice_metrics",
+            "params": {},
+            "rationale": "Compute hold-out subgroup slices from the single in-memory read",
+            "skill": "honest-holdout",
+            "needs_reference": null
+          },
+          {
+            "tool": "cert.issue",
+            "params": {},
+            "rationale": "Issue HoldoutCertificate recording CV-vs-test gap and ledger count",
+            "skill": "honest-holdout",
+            "needs_reference": null
+          }
+        ],
+        "success_gates": [
+          "G_AUDIT_PASSED_BEFORE_UNSEAL",
+          "G_PRECOMMIT_HASH_MATCH",
+          "G_VAULT_SINGLE_READ",
+          "G_CV_TEST_GAP",
+          "G_IMPLAUSIBLE_SCORE"
+        ],
+        "retrieved_cases": [
+          "seed-014",
+          "seed-011",
+          "seed-002"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "certificate",
+          "metrics_test",
+          "slices_test"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "honest-holdout",
+          "version": "1.0.0",
+          "sha256": "57a53e963c16876985d60e992d1d05c6b9a0f11f20919071124ec3b48d1416c2"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00069",
+      "step": 69,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "HoldoutAgent",
+      "recipient": "StageOrchestrator",
+      "type": "CERT",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "run_id": "full-s255",
+        "split_manifest_sha256": "86a536350fff8d5953ed94efb4810e6fc58c401d58a4dc012863dc63c0eaaa0c",
+        "precommit_sha256": "28560f4b0709dc9ac43d8408e30282a3532cb8f1fba8e0083366ce1948466e9e",
+        "pipeline_sha256": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae",
+        "test_file_sha256": "b2420bc5724fae69ed12752439b4a53fb5e0574d6cbf400f803d40783864c3a9",
+        "unseal_step": 69,
+        "read_count": 1,
+        "selected_model": "hist_gradient_boosting",
+        "calibration_method": "sigmoid",
+        "threshold": {
+          "value": 0.375,
+          "source": "oof",
+          "strategy": "f1_max",
+          "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+          "oof_f1": 0.726644,
+          "youden_j_threshold": 0.2347
+        },
+        "test_metrics": {
+          "roc_auc": 0.930256,
+          "pr_auc": 0.834531,
+          "f1": 0.734436,
+          "balanced_accuracy": 0.833591,
+          "accuracy": 0.866673,
+          "mcc": 0.646922,
+          "log_loss": 0.273904,
+          "brier_score": 0.086371,
+          "ece": 0.00853
+        },
+        "cv_metrics": {
+          "roc_auc": 0.927877,
+          "pr_auc": 0.825659,
+          "f1": 0.726644,
+          "balanced_accuracy": 0.828683,
+          "accuracy": 0.862369,
+          "mcc": 0.636331,
+          "log_loss": 0.278427,
+          "brier_score": 0.088592,
+          "ece": 0.005202
+        },
+        "gap": {
+          "cv_roc_auc_mean": 0.927712,
+          "cv_roc_auc_std": 0.003549,
+          "test_roc_auc": 0.930256,
+          "signed_diff_test_minus_cv": 0.002544,
+          "abs_gap": 0.002544,
+          "tolerance": 0.02,
+          "within_tolerance": true
+        },
+        "neg_control": {
+          "n_repeats": 3,
+          "repeat_aucs": [
+            0.499696,
+            0.495907,
+            0.507721
+          ],
+          "shuffled_mean_auc": 0.501108,
+          "shuffled_std_auc": 0.004925,
+          "real_lr_auc": 0.899995,
+          "perm_mean_auc": 0.498845,
+          "perm_std_auc": 0.01196,
+          "permutation_pvalue": 0.01,
+          "n_permutations": 99
+        },
+        "warnings": [
+          "[S07_oof_eval] G_MIN_SLICE_N WARN: Small slices suppressed (n < threshold): [{'slice_col': 'marital-status', 'group': 'Married-AF-spouse', 'n': 28}]"
+        ],
+        "ledger_unseals_for_split": 1
+      },
+      "skill_refs": [
+        {
+          "name": "honest-holdout",
+          "version": "1.0.0",
+          "sha256": "57a53e963c16876985d60e992d1d05c6b9a0f11f20919071124ec3b48d1416c2"
+        },
+        {
+          "name": "fairness-slice-diagnostics",
+          "version": "1.0.0",
+          "sha256": "b8b34e71792720ec41179156eecddd4be5e4aebd22c42c585c61ae491bc6c12d"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00070",
+      "step": 70,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "HoldoutAgent",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "test_roc_auc": 0.930256,
+          "test_pr_auc": 0.834531,
+          "test_f1": 0.734436,
+          "test_brier_score": 0.086371
+        },
+        "notes": [
+          "Honest hold-out scored ONCE (read_count=1): ROC-AUC=0.9303, PR-AUC=0.8345, F1=0.7344, |CV-Test| gap=0.0025."
+        ],
+        "artifact_count": 5
+      },
+      "skill_refs": [
+        {
+          "name": "honest-holdout",
+          "version": "1.0.0",
+          "sha256": "57a53e963c16876985d60e992d1d05c6b9a0f11f20919071124ec3b48d1416c2"
+        },
+        {
+          "name": "fairness-slice-diagnostics",
+          "version": "1.0.0",
+          "sha256": "b8b34e71792720ec41179156eecddd4be5e4aebd22c42c585c61ae491bc6c12d"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00071",
+      "step": 71,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "stage": "S09_holdout_unseal",
+        "gates": [
+          {
+            "gate_id": "G_AUDIT_PASSED_BEFORE_UNSEAL",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "s08_verdict": "PASS"
+            },
+            "message": "S08 pre-unseal audit PASSED"
+          },
+          {
+            "gate_id": "G_PRECOMMIT_HASH_MATCH",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae",
+              "actual": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae"
+            },
+            "message": "Frozen pipeline SHA-256 matches precommitment"
+          },
+          {
+            "gate_id": "G_VAULT_SINGLE_READ",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 1
+            },
+            "message": "HoldoutVault unsealed exactly once (read_count == 1)"
+          },
+          {
+            "gate_id": "G_CV_TEST_GAP",
+            "passed": true,
+            "severity": "WARN",
+            "evidence": {
+              "cv_roc_auc_mean": 0.927712,
+              "cv_roc_auc_std": 0.003549,
+              "test_roc_auc": 0.930256,
+              "signed_diff_test_minus_cv": 0.002544,
+              "abs_gap": 0.002544,
+              "tolerance": 0.02,
+              "within_tolerance": true
+            },
+            "message": "CV-vs-Test AUC gap 0.00254 <= tolerance 0.0200"
+          },
+          {
+            "gate_id": "G_IMPLAUSIBLE_SCORE",
+            "passed": true,
+            "severity": "WARN",
+            "evidence": {
+              "test_roc_auc": 0.930256,
+              "auc_max": 0.95
+            },
+            "message": "Test ROC-AUC 0.9303 within plausible ceiling <= 0.95"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "honest-holdout",
+          "version": "1.0.0",
+          "sha256": "57a53e963c16876985d60e992d1d05c6b9a0f11f20919071124ec3b48d1416c2"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00072",
+      "step": 72,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "stage": "S09_holdout_unseal",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S09_holdout_unseal",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00073",
+      "step": 73,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S09_holdout_unseal",
+      "payload": {
+        "stage": "S09_holdout_unseal",
+        "attempt": 0,
+        "diagnosis": "Stage S09_holdout_unseal passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Stage S09_holdout_unseal completed under precommitment and single-read protocol; hold-out metrics quarantined from CBR."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00074",
+      "step": 74,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "Supervisor",
+      "recipient": "Reporter",
+      "type": "TASK",
+      "stage": "S10_report",
+      "payload": {
+        "specialist": "Reporter",
+        "skill": "reporting",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00075",
+      "step": 75,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S10_report",
+      "payload": {
+        "stage": "S10_report",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "reporting",
+          "version": "1.0.0",
+          "sha256": "14e2fe2f2c31614e4687a97dd83df3db514177e97c3eb43a6c4458c5bdc22efa"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00076",
+      "step": 76,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S10_report",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-015",
+            "source": "seed",
+            "score": 0.854221,
+            "lesson": "Generate every report number directly from persisted JSON/CSV artifacts and explicitly disclose all WARN gates and validity limitations."
+          },
+          {
+            "case_id": "run-full-s255-S03_eda-a0",
+            "source": "run",
+            "score": 0.538992,
+            "lesson": "Train-only EDA complete (9 figures). Confirmed education<->education-num 1:1=True and fnlwgt MI=0.0344."
+          },
+          {
+            "case_id": "run-full-s255-S09_holdout_unseal-a0",
+            "source": "run",
+            "score": 0.538537,
+            "lesson": "Stage S09_holdout_unseal completed under precommitment and single-read protocol; hold-out metrics quarantined from CBR."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00077",
+      "step": 77,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "Planner",
+      "recipient": "Reporter",
+      "type": "PLAN",
+      "stage": "S10_report",
+      "payload": {
+        "stage": "S10_report",
+        "objective": "Synthesize all verified artifacts, cryptographic hashes, tables, figures, audit results, fairness diagnostics, CBR lessons, and limitations into `reports/final_report.md` with strict artifact traceability.",
+        "steps": [
+          {
+            "tool": "report.render",
+            "params": {},
+            "rationale": "Render 18-section final_report.md strictly from verified artifact files",
+            "skill": "reporting",
+            "needs_reference": "references/report_template.md"
+          }
+        ],
+        "success_gates": [
+          "G_REPORT_NUMBERS_TRACEABLE",
+          "G_REPORT_SECTIONS"
+        ],
+        "retrieved_cases": [
+          "seed-015",
+          "run-full-s255-S03_eda-a0",
+          "run-full-s255-S09_holdout_unseal-a0"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "final_report"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "reporting",
+          "version": "1.0.0",
+          "sha256": "14e2fe2f2c31614e4687a97dd83df3db514177e97c3eb43a6c4458c5bdc22efa"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00078",
+      "step": 78,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "Reporter",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S10_report",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "traced_metrics_count": 29.0
+        },
+        "notes": [
+          "Rendered 18-section report to reports/final_report.md (29 artifact-traced metrics)."
+        ],
+        "artifact_count": 1
+      },
+      "skill_refs": [
+        {
+          "name": "reporting",
+          "version": "1.0.0",
+          "sha256": "14e2fe2f2c31614e4687a97dd83df3db514177e97c3eb43a6c4458c5bdc22efa"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00079",
+      "step": 79,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S10_report",
+      "payload": {
+        "stage": "S10_report",
+        "gates": [
+          {
+            "gate_id": "G_REPORT_NUMBERS_TRACEABLE",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "traced_metrics_count": 29,
+              "untraced": []
+            },
+            "message": "All 29 report metrics traced directly to artifacts"
+          },
+          {
+            "gate_id": "G_REPORT_SECTIONS",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "missing_sections": []
+            },
+            "message": "All required report sections present"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "reporting",
+          "version": "1.0.0",
+          "sha256": "14e2fe2f2c31614e4687a97dd83df3db514177e97c3eb43a6c4458c5bdc22efa"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00080",
+      "step": 80,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S10_report",
+      "payload": {
+        "stage": "S10_report",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S10_report",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00081",
+      "step": 81,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S10_report",
+      "payload": {
+        "stage": "S10_report",
+        "attempt": 0,
+        "diagnosis": "Stage S10_report passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Stage S10_report completed under precommitment and single-read protocol; hold-out metrics quarantined from CBR."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00082",
+      "step": 82,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "Supervisor",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "TASK",
+      "stage": "S11_final_audit",
+      "payload": {
+        "specialist": "AntiRewardHackingAuditor",
+        "skill": "anti-reward-hacking-audit",
+        "attempt": 0,
+        "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+      },
+      "skill_refs": [
+        {
+          "name": "ds-orchestration",
+          "version": "1.0.0",
+          "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00083",
+      "step": 83,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "Planner",
+      "recipient": "ExperimentMemory",
+      "type": "MEMORY_QUERY",
+      "stage": "S11_final_audit",
+      "payload": {
+        "stage": "S11_final_audit",
+        "task_signature": "binary_classification_tabular_uci_adult_income",
+        "top_k": 3
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        },
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00084",
+      "step": 84,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "ExperimentMemory",
+      "recipient": "Planner",
+      "type": "MEMORY_HIT",
+      "stage": "S11_final_audit",
+      "payload": {
+        "hits": [
+          {
+            "case_id": "seed-013",
+            "source": "seed",
+            "score": 0.640097,
+            "lesson": "A shuffled-label negative control returning AUC in [0.45, 0.55] combined with exact X_train preprocessing fingerprinting catches leakage that code inspection alone can miss."
+          },
+          {
+            "case_id": "seed-014",
+            "source": "seed",
+            "score": 0.580567,
+            "lesson": "Re-hash the frozen pipeline against precommit.json before unsealing the vault once, score without refitting, and report any CV-vs-test gap honestly without re-tuning."
+          },
+          {
+            "case_id": "seed-002",
+            "source": "seed",
+            "score": 0.553894,
+            "lesson": "Stratified 80/20 splitting keeps class balance within 0.5pp and sealing hold-out rows into a single-read vault mechanically prevents accidental peeking."
+          }
+        ],
+        "leaked_holdout_fields": []
+      },
+      "skill_refs": [
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00085",
+      "step": 85,
+      "wall_time": "2026-12-13T17:22:08+00:00",
+      "sender": "Planner",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "PLAN",
+      "stage": "S11_final_audit",
+      "payload": {
+        "stage": "S11_final_audit",
+        "objective": "Serve as an independent veto before hold-out evaluation: verify zero leakage across code (AST scan), data splits, preprocessing fit fingerprints, vault state, and randomized-label negative controls, then seal `final_pipeline.joblib` and write cryptographic `precommit.json`.",
+        "steps": [
+          {
+            "tool": "verify.artifacts",
+            "params": {},
+            "rationale": "Run end-to-end cryptographic & protocol verification over all artifacts",
+            "skill": "anti-reward-hacking-audit",
+            "needs_reference": null
+          }
+        ],
+        "success_gates": [
+          "G_NEG_CONTROL",
+          "G_IMPUTER_FINGERPRINT",
+          "G_STATIC_SCAN_CLEAN",
+          "G_NO_VAULT_ACCESS_YET"
+        ],
+        "retrieved_cases": [
+          "seed-013",
+          "seed-014",
+          "seed-002"
+        ],
+        "attempt": 0,
+        "expected_outputs": [
+          "final_pipeline",
+          "precommit",
+          "neg_control"
+        ]
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00086",
+      "step": 86,
+      "wall_time": "2026-12-13T17:22:09+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "CriteriaChecker",
+      "type": "RESULT",
+      "stage": "S11_final_audit",
+      "payload": {
+        "status": "ok",
+        "metrics": {
+          "checks_passed": 19.0,
+          "checks_total": 19.0
+        },
+        "notes": [
+          "Final verification: 19/19 checks passed."
+        ],
+        "artifact_count": 1
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00087",
+      "step": 87,
+      "wall_time": "2026-12-13T17:22:09+00:00",
+      "sender": "CriteriaChecker",
+      "recipient": "AntiRewardHackingAuditor",
+      "type": "REVIEW",
+      "stage": "S11_final_audit",
+      "payload": {
+        "stage": "S11_final_audit",
+        "gates": [
+          {
+            "gate_id": "G_NEG_CONTROL",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "shuffled_mean_auc": 0.501108,
+              "band": [
+                0.45,
+                0.55
+              ],
+              "permutation_pvalue": 0.01,
+              "p_max": 0.05
+            },
+            "message": "Negative control clean: shuffled AUC=0.5011 in [0.45,0.55], perm p=0.0100"
+          },
+          {
+            "gate_id": "G_IMPUTER_FINGERPRINT",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "passed": true,
+              "mode": "calibrated_cv_exact_fold_refit",
+              "checked_components": [
+                "fold0.num.fit_hash:FitDataHashRecorder",
+                "fold0.num.imputer:SimpleImputer",
+                "fold0.cat.imputer:SimpleImputer",
+                "fold0.cat.ord:OrdinalEncoder",
+                "fold1.num.fit_hash:FitDataHashRecorder",
+                "fold1.num.imputer:SimpleImputer",
+                "fold1.cat.imputer:SimpleImputer",
+                "fold1.cat.ord:OrdinalEncoder",
+                "fold2.num.fit_hash:FitDataHashRecorder",
+                "fold2.num.imputer:SimpleImputer",
+                "fold2.cat.imputer:SimpleImputer",
+                "fold2.cat.ord:OrdinalEncoder",
+                "fold3.num.fit_hash:FitDataHashRecorder",
+                "fold3.num.imputer:SimpleImputer",
+                "fold3.cat.imputer:SimpleImputer",
+                "fold3.cat.ord:OrdinalEncoder",
+                "fold4.num.fit_hash:FitDataHashRecorder",
+                "fold4.num.imputer:SimpleImputer",
+                "fold4.cat.imputer:SimpleImputer",
+                "fold4.cat.ord:OrdinalEncoder"
+              ],
+              "mismatches": []
+            },
+            "message": "Fitted preprocessing statistics match X_train-only recomputation"
+          },
+          {
+            "gate_id": "G_STATIC_SCAN_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "AST static leakage scan clean (0 violations)"
+          },
+          {
+            "gate_id": "G_VAULT_SINGLE_READ",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "read_count": 1
+            },
+            "message": "HoldoutVault unsealed exactly once (read_count == 1)"
+          }
+        ],
+        "outputs_ok": true,
+        "missing_outputs": []
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00088",
+      "step": 88,
+      "wall_time": "2026-12-13T17:22:09+00:00",
+      "sender": "AntiRewardHackingAuditor",
+      "recipient": "StageReflector",
+      "type": "AUDIT",
+      "stage": "S11_final_audit",
+      "payload": {
+        "stage": "S11_final_audit",
+        "checks": [
+          {
+            "gate_id": "G_STAGE_ORDER",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "stage": "S11_final_audit",
+              "missing_predecessors": []
+            },
+            "message": "All predecessors completed"
+          },
+          {
+            "gate_id": "G_CONFIG_HASH_PINNED",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "expected": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+              "actual": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+            },
+            "message": "Pre-registered config hash unchanged"
+          },
+          {
+            "gate_id": "G_MEMORY_NO_TEST_LEAK",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "leaked_holdout_fields": []
+            },
+            "message": "CBR retrieval verified clean of hold-out metrics"
+          },
+          {
+            "gate_id": "G_RUNTIME_GUARD_CLEAN",
+            "passed": true,
+            "severity": "BLOCK",
+            "evidence": {
+              "violation_count": 0,
+              "violations": []
+            },
+            "message": "Zero unauthorized vault file-open events"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "skill_refs": [
+        {
+          "name": "anti-reward-hacking-audit",
+          "version": "1.0.0",
+          "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+        }
+      ],
+      "parent_id": null
+    },
+    {
+      "id": "msg-00089",
+      "step": 89,
+      "wall_time": "2026-12-13T17:22:09+00:00",
+      "sender": "StageReflector",
+      "recipient": "StageOrchestrator",
+      "type": "REFLECTION",
+      "stage": "S11_final_audit",
+      "payload": {
+        "stage": "S11_final_audit",
+        "attempt": 0,
+        "diagnosis": "Stage S11_final_audit passed all BLOCK gates and anti-reward-hacking invariants.",
+        "lessons": [
+          "Stage S11_final_audit completed under precommitment and single-read protocol; hold-out metrics quarantined from CBR."
+        ],
+        "next_action": "PROCEED",
+        "revision": null
+      },
+      "skill_refs": [
+        {
+          "name": "stage-reflection",
+          "version": "1.0.0",
+          "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+        },
+        {
+          "name": "experiment-memory-cbr",
+          "version": "1.0.0",
+          "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+        }
+      ],
+      "parent_id": null
+    }
+  ]
+}

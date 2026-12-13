@@ -1,0 +1,60 @@
+{
+  "stage": "S09_holdout_unseal",
+  "gates": [
+    {
+      "gate_id": "G_AUDIT_PASSED_BEFORE_UNSEAL",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "s08_verdict": "PASS"
+      },
+      "message": "S08 pre-unseal audit PASSED"
+    },
+    {
+      "gate_id": "G_PRECOMMIT_HASH_MATCH",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "expected": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae",
+        "actual": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae"
+      },
+      "message": "Frozen pipeline SHA-256 matches precommitment"
+    },
+    {
+      "gate_id": "G_VAULT_SINGLE_READ",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "read_count": 1
+      },
+      "message": "HoldoutVault unsealed exactly once (read_count == 1)"
+    },
+    {
+      "gate_id": "G_CV_TEST_GAP",
+      "passed": true,
+      "severity": "WARN",
+      "evidence": {
+        "cv_roc_auc_mean": 0.927712,
+        "cv_roc_auc_std": 0.003549,
+        "test_roc_auc": 0.930256,
+        "signed_diff_test_minus_cv": 0.002544,
+        "abs_gap": 0.002544,
+        "tolerance": 0.02,
+        "within_tolerance": true
+      },
+      "message": "CV-vs-Test AUC gap 0.00254 <= tolerance 0.0200"
+    },
+    {
+      "gate_id": "G_IMPLAUSIBLE_SCORE",
+      "passed": true,
+      "severity": "WARN",
+      "evidence": {
+        "test_roc_auc": 0.930256,
+        "auc_max": 0.95
+      },
+      "message": "Test ROC-AUC 0.9303 within plausible ceiling <= 0.95"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

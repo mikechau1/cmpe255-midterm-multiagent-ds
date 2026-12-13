@@ -1,0 +1,663 @@
+{
+  "run_id": "full-s255",
+  "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9",
+  "data_sha256": "95ed6f33ed1ec83031735a9395a238cd6cd2b441adc8585b5a547bce7e0b68e8",
+  "skills": [
+    {
+      "name": "anti-reward-hacking-audit",
+      "version": "1.0.0",
+      "sha256": "3ed98f6275685f0c2b5f26a89fd8548364e9620713b8432496c61a6989aa5721"
+    },
+    {
+      "name": "data-acquisition-audit",
+      "version": "1.0.0",
+      "sha256": "4a6c8bdbd6cd273979d6120779cf42e2641de22a0de85a863a675004835018ec"
+    },
+    {
+      "name": "ds-orchestration",
+      "version": "1.0.0",
+      "sha256": "aaa2abd106344954fa0fd1cc3bd3549379624f527553e52477bcf5ff805c8359"
+    },
+    {
+      "name": "eda-visualization",
+      "version": "1.0.0",
+      "sha256": "a66c536861ab338985fd7ea98b0130c6ebaf83c63d648619cddf0bb0a88619f2"
+    },
+    {
+      "name": "evaluation-calibration",
+      "version": "1.0.0",
+      "sha256": "5b2961e2b0e22e65e81826c7d6f0b002baa793c277c3ef92cfc03265f85ed82a"
+    },
+    {
+      "name": "experiment-memory-cbr",
+      "version": "1.0.0",
+      "sha256": "90b9809758342bbae86797d2560ea6e86120c4f9198c31df7065d6a374a8e4f8"
+    },
+    {
+      "name": "fairness-slice-diagnostics",
+      "version": "1.0.0",
+      "sha256": "b8b34e71792720ec41179156eecddd4be5e4aebd22c42c585c61ae491bc6c12d"
+    },
+    {
+      "name": "feature-pipeline",
+      "version": "1.0.0",
+      "sha256": "8f2aedca49e2994a7bbd125ed8d9a7a31d526e884dac19ff064721946756854d"
+    },
+    {
+      "name": "honest-holdout",
+      "version": "1.0.0",
+      "sha256": "57a53e963c16876985d60e992d1d05c6b9a0f11f20919071124ec3b48d1416c2"
+    },
+    {
+      "name": "leakage-safe-splitting",
+      "version": "1.0.0",
+      "sha256": "2857fbacaa455b35a0267ac50f5918e17884469ed6878f58b1fb53d74678ad34"
+    },
+    {
+      "name": "modeling-baselines-tuning",
+      "version": "1.0.0",
+      "sha256": "9602789c82c387c37cc9c246c76737778d2ef7e33863c8ceb24f314697794b03"
+    },
+    {
+      "name": "reporting",
+      "version": "1.0.0",
+      "sha256": "14e2fe2f2c31614e4687a97dd83df3db514177e97c3eb43a6c4458c5bdc22efa"
+    },
+    {
+      "name": "stage-reflection",
+      "version": "1.0.0",
+      "sha256": "7a159a04a8c75da9ea40c53715eddec062475c2b8a05d69ab4c95b63aac3eaf9"
+    }
+  ],
+  "stage_status": {
+    "S01_acquire_audit": "DONE",
+    "S02_split_seal": "DONE",
+    "S03_eda": "DONE",
+    "S04_feature_pipeline": "DONE",
+    "S05_baselines": "DONE",
+    "S06_tuning": "DONE",
+    "S07_oof_eval": "DONE",
+    "S08_pre_unseal_audit": "DONE",
+    "S09_holdout_unseal": "DONE",
+    "S10_report": "DONE",
+    "S11_final_audit": "DONE"
+  },
+  "split": {
+    "seed": 255,
+    "test_size": 0.2,
+    "n_total": 48790,
+    "n_train": 39032,
+    "n_test": 9758,
+    "pos_rate_train": 0.239419,
+    "pos_rate_test": 0.239393,
+    "train_idx_sha256": "2ef1db0119df2e0271a88120d5a72947647ca5f95819c0a1bb654146dd9cce0f",
+    "test_idx_sha256": "777c07522ac7f7bf650b6e959084c5d68cf81d735a1f70f9a3fd6f45b194df19",
+    "test_file_sha256": "b2420bc5724fae69ed12752439b4a53fb5e0574d6cbf400f803d40783864c3a9",
+    "train_data_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+    "row_hash_overlap": 0
+  },
+  "vault": {
+    "sealed_at_step": 12,
+    "read_count": 1,
+    "reads": [
+      {
+        "step": 69,
+        "run_id": "full-s255",
+        "precommit_sha256": "28560f4b0709dc9ac43d8408e30282a3532cb8f1fba8e0083366ce1948466e9e",
+        "wall_time": "2026-12-13T17:22:07+00:00"
+      }
+    ]
+  },
+  "precommit": {
+    "step": 60,
+    "model_id": "hist_gradient_boosting",
+    "calibration_method": "sigmoid",
+    "pipeline_path": "artifacts/models/final_pipeline.joblib",
+    "pipeline_sha256": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae",
+    "threshold": {
+      "value": 0.375,
+      "source": "oof",
+      "strategy": "f1_max",
+      "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+      "oof_f1": 0.726644,
+      "youden_j_threshold": 0.2347
+    },
+    "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+    "metrics": [
+      "roc_auc",
+      "pr_auc",
+      "f1",
+      "balanced_accuracy",
+      "accuracy",
+      "mcc",
+      "log_loss",
+      "brier_score",
+      "ece"
+    ],
+    "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+  },
+  "certificate": {
+    "run_id": "full-s255",
+    "split_manifest_sha256": "86a536350fff8d5953ed94efb4810e6fc58c401d58a4dc012863dc63c0eaaa0c",
+    "precommit_sha256": "28560f4b0709dc9ac43d8408e30282a3532cb8f1fba8e0083366ce1948466e9e",
+    "pipeline_sha256": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae",
+    "test_file_sha256": "b2420bc5724fae69ed12752439b4a53fb5e0574d6cbf400f803d40783864c3a9",
+    "unseal_step": 69,
+    "read_count": 1,
+    "selected_model": "hist_gradient_boosting",
+    "calibration_method": "sigmoid",
+    "threshold": {
+      "value": 0.375,
+      "source": "oof",
+      "strategy": "f1_max",
+      "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+      "oof_f1": 0.726644,
+      "youden_j_threshold": 0.2347
+    },
+    "test_metrics": {
+      "roc_auc": 0.930256,
+      "pr_auc": 0.834531,
+      "f1": 0.734436,
+      "balanced_accuracy": 0.833591,
+      "accuracy": 0.866673,
+      "mcc": 0.646922,
+      "log_loss": 0.273904,
+      "brier_score": 0.086371,
+      "ece": 0.00853
+    },
+    "cv_metrics": {
+      "roc_auc": 0.927877,
+      "pr_auc": 0.825659,
+      "f1": 0.726644,
+      "balanced_accuracy": 0.828683,
+      "accuracy": 0.862369,
+      "mcc": 0.636331,
+      "log_loss": 0.278427,
+      "brier_score": 0.088592,
+      "ece": 0.005202
+    },
+    "gap": {
+      "cv_roc_auc_mean": 0.927712,
+      "cv_roc_auc_std": 0.003549,
+      "test_roc_auc": 0.930256,
+      "signed_diff_test_minus_cv": 0.002544,
+      "abs_gap": 0.002544,
+      "tolerance": 0.02,
+      "within_tolerance": true
+    },
+    "neg_control": {
+      "n_repeats": 3,
+      "repeat_aucs": [
+        0.499696,
+        0.495907,
+        0.507721
+      ],
+      "shuffled_mean_auc": 0.501108,
+      "shuffled_std_auc": 0.004925,
+      "real_lr_auc": 0.899995,
+      "perm_mean_auc": 0.498845,
+      "perm_std_auc": 0.01196,
+      "permutation_pvalue": 0.01,
+      "n_permutations": 99
+    },
+    "warnings": [
+      "[S07_oof_eval] G_MIN_SLICE_N WARN: Small slices suppressed (n < threshold): [{'slice_col': 'marital-status', 'group': 'Married-AF-spouse', 'n': 28}]"
+    ],
+    "ledger_unseals_for_split": 1
+  },
+  "warnings": [
+    "[S07_oof_eval] G_MIN_SLICE_N WARN: Small slices suppressed (n < threshold): [{'slice_col': 'marital-status', 'group': 'Married-AF-spouse', 'n': 28}]"
+  ],
+  "tool_calls": [
+    {
+      "step": 0,
+      "stage": "S01_acquire_audit",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 2,
+      "stage": "S01_acquire_audit",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 4,
+      "stage": "S01_acquire_audit",
+      "agent": "DataAuditor",
+      "tool": "data.load"
+    },
+    {
+      "step": 4,
+      "stage": "S01_acquire_audit",
+      "agent": "DataAuditor",
+      "tool": "data.profile"
+    },
+    {
+      "step": 5,
+      "stage": "S01_acquire_audit",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 7,
+      "stage": "S01_acquire_audit",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 8,
+      "stage": "S02_split_seal",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 10,
+      "stage": "S02_split_seal",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 12,
+      "stage": "S02_split_seal",
+      "agent": "DataAuditor",
+      "tool": "split.make"
+    },
+    {
+      "step": 12,
+      "stage": "S02_split_seal",
+      "agent": "DataAuditor",
+      "tool": "vault.seal"
+    },
+    {
+      "step": 13,
+      "stage": "S02_split_seal",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 15,
+      "stage": "S02_split_seal",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 16,
+      "stage": "S03_eda",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 18,
+      "stage": "S03_eda",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 20,
+      "stage": "S03_eda",
+      "agent": "EDAAgent",
+      "tool": "eda.summary"
+    },
+    {
+      "step": 20,
+      "stage": "S03_eda",
+      "agent": "EDAAgent",
+      "tool": "eda.mutual_info"
+    },
+    {
+      "step": 20,
+      "stage": "S03_eda",
+      "agent": "EDAAgent",
+      "tool": "plots.eda"
+    },
+    {
+      "step": 21,
+      "stage": "S03_eda",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 23,
+      "stage": "S03_eda",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 24,
+      "stage": "S04_feature_pipeline",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 26,
+      "stage": "S04_feature_pipeline",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 28,
+      "stage": "S04_feature_pipeline",
+      "agent": "FeatureEngineer",
+      "tool": "features.build_preprocessor"
+    },
+    {
+      "step": 28,
+      "stage": "S04_feature_pipeline",
+      "agent": "FeatureEngineer",
+      "tool": "features.single_feature_screen"
+    },
+    {
+      "step": 29,
+      "stage": "S04_feature_pipeline",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 31,
+      "stage": "S04_feature_pipeline",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 32,
+      "stage": "S05_baselines",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 34,
+      "stage": "S05_baselines",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 36,
+      "stage": "S05_baselines",
+      "agent": "Modeler",
+      "tool": "models.train_baselines"
+    },
+    {
+      "step": 37,
+      "stage": "S05_baselines",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 39,
+      "stage": "S05_baselines",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 40,
+      "stage": "S06_tuning",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 42,
+      "stage": "S06_tuning",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 44,
+      "stage": "S06_tuning",
+      "agent": "Modeler",
+      "tool": "tuning.optuna_search"
+    },
+    {
+      "step": 45,
+      "stage": "S06_tuning",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 47,
+      "stage": "S06_tuning",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 48,
+      "stage": "S07_oof_eval",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 50,
+      "stage": "S07_oof_eval",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 52,
+      "stage": "S07_oof_eval",
+      "agent": "Evaluator",
+      "tool": "eval.cv_oof"
+    },
+    {
+      "step": 52,
+      "stage": "S07_oof_eval",
+      "agent": "Evaluator",
+      "tool": "eval.select_model"
+    },
+    {
+      "step": 52,
+      "stage": "S07_oof_eval",
+      "agent": "Evaluator",
+      "tool": "calib.compare"
+    },
+    {
+      "step": 52,
+      "stage": "S07_oof_eval",
+      "agent": "Evaluator",
+      "tool": "threshold.from_oof"
+    },
+    {
+      "step": 52,
+      "stage": "S07_oof_eval",
+      "agent": "Evaluator",
+      "tool": "eval.error_analysis"
+    },
+    {
+      "step": 52,
+      "stage": "S07_oof_eval",
+      "agent": "Evaluator",
+      "tool": "eval.perm_importance"
+    },
+    {
+      "step": 52,
+      "stage": "S07_oof_eval",
+      "agent": "Evaluator",
+      "tool": "fairness.slice_metrics"
+    },
+    {
+      "step": 52,
+      "stage": "S07_oof_eval",
+      "agent": "Evaluator",
+      "tool": "fairness.ablation"
+    },
+    {
+      "step": 53,
+      "stage": "S07_oof_eval",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 55,
+      "stage": "S07_oof_eval",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 56,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 58,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 60,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "AntiRewardHackingAuditor",
+      "tool": "audit.static_scan"
+    },
+    {
+      "step": 60,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "AntiRewardHackingAuditor",
+      "tool": "audit.run_invariants"
+    },
+    {
+      "step": 60,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "AntiRewardHackingAuditor",
+      "tool": "controls.shuffled_label"
+    },
+    {
+      "step": 60,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "AntiRewardHackingAuditor",
+      "tool": "controls.permutation_test"
+    },
+    {
+      "step": 60,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "AntiRewardHackingAuditor",
+      "tool": "audit.fit_fingerprint"
+    },
+    {
+      "step": 60,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "AntiRewardHackingAuditor",
+      "tool": "precommit.write"
+    },
+    {
+      "step": 61,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 63,
+      "stage": "S08_pre_unseal_audit",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 64,
+      "stage": "S09_holdout_unseal",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 66,
+      "stage": "S09_holdout_unseal",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 68,
+      "stage": "S09_holdout_unseal",
+      "agent": "HoldoutAgent",
+      "tool": "vault.unseal"
+    },
+    {
+      "step": 68,
+      "stage": "S09_holdout_unseal",
+      "agent": "HoldoutAgent",
+      "tool": "eval.score_frozen"
+    },
+    {
+      "step": 68,
+      "stage": "S09_holdout_unseal",
+      "agent": "HoldoutAgent",
+      "tool": "fairness.slice_metrics"
+    },
+    {
+      "step": 68,
+      "stage": "S09_holdout_unseal",
+      "agent": "HoldoutAgent",
+      "tool": "cert.issue"
+    },
+    {
+      "step": 70,
+      "stage": "S09_holdout_unseal",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 72,
+      "stage": "S09_holdout_unseal",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 73,
+      "stage": "S10_report",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 75,
+      "stage": "S10_report",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 77,
+      "stage": "S10_report",
+      "agent": "Reporter",
+      "tool": "report.render"
+    },
+    {
+      "step": 78,
+      "stage": "S10_report",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 80,
+      "stage": "S10_report",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    },
+    {
+      "step": 81,
+      "stage": "S11_final_audit",
+      "agent": "Supervisor",
+      "tool": "route"
+    },
+    {
+      "step": 83,
+      "stage": "S11_final_audit",
+      "agent": "Planner",
+      "tool": "memory.retrieve"
+    },
+    {
+      "step": 85,
+      "stage": "S11_final_audit",
+      "agent": "AntiRewardHackingAuditor",
+      "tool": "verify.artifacts"
+    },
+    {
+      "step": 86,
+      "stage": "S11_final_audit",
+      "agent": "CriteriaChecker",
+      "tool": "gates.run"
+    },
+    {
+      "step": 88,
+      "stage": "S11_final_audit",
+      "agent": "StageReflector",
+      "tool": "memory.write"
+    }
+  ]
+}

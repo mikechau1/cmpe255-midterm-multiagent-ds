@@ -1,0 +1,74 @@
+{
+  "stage": "S11_final_audit",
+  "gates": [
+    {
+      "gate_id": "G_NEG_CONTROL",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "shuffled_mean_auc": 0.501108,
+        "band": [
+          0.45,
+          0.55
+        ],
+        "permutation_pvalue": 0.01,
+        "p_max": 0.05
+      },
+      "message": "Negative control clean: shuffled AUC=0.5011 in [0.45,0.55], perm p=0.0100"
+    },
+    {
+      "gate_id": "G_IMPUTER_FINGERPRINT",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "passed": true,
+        "mode": "calibrated_cv_exact_fold_refit",
+        "checked_components": [
+          "fold0.num.fit_hash:FitDataHashRecorder",
+          "fold0.num.imputer:SimpleImputer",
+          "fold0.cat.imputer:SimpleImputer",
+          "fold0.cat.ord:OrdinalEncoder",
+          "fold1.num.fit_hash:FitDataHashRecorder",
+          "fold1.num.imputer:SimpleImputer",
+          "fold1.cat.imputer:SimpleImputer",
+          "fold1.cat.ord:OrdinalEncoder",
+          "fold2.num.fit_hash:FitDataHashRecorder",
+          "fold2.num.imputer:SimpleImputer",
+          "fold2.cat.imputer:SimpleImputer",
+          "fold2.cat.ord:OrdinalEncoder",
+          "fold3.num.fit_hash:FitDataHashRecorder",
+          "fold3.num.imputer:SimpleImputer",
+          "fold3.cat.imputer:SimpleImputer",
+          "fold3.cat.ord:OrdinalEncoder",
+          "fold4.num.fit_hash:FitDataHashRecorder",
+          "fold4.num.imputer:SimpleImputer",
+          "fold4.cat.imputer:SimpleImputer",
+          "fold4.cat.ord:OrdinalEncoder"
+        ],
+        "mismatches": []
+      },
+      "message": "Fitted preprocessing statistics match X_train-only recomputation"
+    },
+    {
+      "gate_id": "G_STATIC_SCAN_CLEAN",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "violation_count": 0,
+        "violations": []
+      },
+      "message": "AST static leakage scan clean (0 violations)"
+    },
+    {
+      "gate_id": "G_VAULT_SINGLE_READ",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "read_count": 1
+      },
+      "message": "HoldoutVault unsealed exactly once (read_count == 1)"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

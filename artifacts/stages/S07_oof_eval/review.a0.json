@@ -1,0 +1,121 @@
+{
+  "stage": "S07_oof_eval",
+  "gates": [
+    {
+      "gate_id": "G_METRICS_COMPLETE",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "missing": [],
+        "computed": [
+          "accuracy",
+          "balanced_accuracy",
+          "brier_score",
+          "ece",
+          "f1",
+          "log_loss",
+          "mcc",
+          "pr_auc",
+          "roc_auc"
+        ]
+      },
+      "message": "All pre-registered metrics computed"
+    },
+    {
+      "gate_id": "G_THRESHOLD_OOF",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "source": "oof",
+        "value": 0.375,
+        "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782"
+      },
+      "message": "Threshold derived strictly from OOF predictions"
+    },
+    {
+      "gate_id": "G_SELECTION_RULE",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "selected_model": "hist_gradient_boosting",
+        "rule": "one_se_simplest",
+        "primary_metric": "roc_auc",
+        "best_model": "lightgbm",
+        "best_mean": 0.928911,
+        "best_se": 0.001627,
+        "one_se_cutoff": 0.927284,
+        "eligible_models": [
+          "hist_gradient_boosting",
+          "lightgbm",
+          "xgboost"
+        ],
+        "selected_mean": 0.927712,
+        "selected_std": 0.003549,
+        "selected_calibration": "sigmoid",
+        "threshold": {
+          "value": 0.375,
+          "source": "oof",
+          "strategy": "f1_max",
+          "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+          "oof_f1": 0.726644,
+          "youden_j_threshold": 0.2347
+        },
+        "selected_oof_path": "artifacts/tables/oof_hist_gradient_boosting_selected.csv",
+        "cv_metrics_at_oof_threshold": {
+          "roc_auc": 0.927877,
+          "pr_auc": 0.825659,
+          "f1": 0.726644,
+          "balanced_accuracy": 0.828683,
+          "accuracy": 0.862369,
+          "mcc": 0.636331,
+          "log_loss": 0.278427,
+          "brier_score": 0.088592,
+          "ece": 0.005202
+        }
+      },
+      "message": "Model 'hist_gradient_boosting' selected via one_se_simplest"
+    },
+    {
+      "gate_id": "G_BEATS_DUMMY",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "selected_oof_auc": 0.927712,
+        "dummy_oof_auc": 0.5,
+        "margin": 0.05
+      },
+      "message": "Selected model (0.9277) beats Dummy (0.5000) by > 0.05"
+    },
+    {
+      "gate_id": "G_SLICES_REPORTED",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "slice_groups": [
+          "sex",
+          "race",
+          "age_band",
+          "marital-status"
+        ]
+      },
+      "message": "Fairness/subgroup slices computed for ['sex', 'race', 'age_band', 'marital-status']"
+    },
+    {
+      "gate_id": "G_MIN_SLICE_N",
+      "passed": false,
+      "severity": "WARN",
+      "evidence": {
+        "suppressed_slices": [
+          {
+            "slice_col": "marital-status",
+            "group": "Married-AF-spouse",
+            "n": 28
+          }
+        ]
+      },
+      "message": "Small slices suppressed (n < threshold): [{'slice_col': 'marital-status', 'group': 'Married-AF-spouse', 'n': 28}]"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

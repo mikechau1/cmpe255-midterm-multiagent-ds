@@ -1,0 +1,68 @@
+experiment_name: "adult_income_smoke"
+profile: "smoke"
+dataset: "uci_adult_income"
+raw_data_dir: "data/raw"
+artifacts_dir: "artifacts/_scratch/smoke"
+reports_dir: "artifacts/_scratch/smoke_reports"
+memory_path: "artifacts/_scratch/smoke_memory.jsonl"
+
+seed: 255
+test_size: 0.20
+stratify: true
+max_rows: 4000
+
+primary_metric: "roc_auc"
+selection_rule: "one_se_simplest"
+complexity_order:
+  - "dummy_prior"
+  - "dummy_stratified"
+  - "logistic_regression"
+  - "hist_gradient_boosting"
+
+metrics:
+  - "roc_auc"
+  - "pr_auc"
+  - "f1"
+  - "balanced_accuracy"
+  - "accuracy"
+  - "mcc"
+  - "log_loss"
+  - "brier_score"
+  - "ece"
+
+cv_outer_folds: 3
+cv_inner_folds: 2
+cv_inner_seed: 1
+n_jobs: 1
+
+models_to_tune:
+  - "logistic_regression"
+  - "hist_gradient_boosting"
+
+optuna_trials: 3
+optuna_timeout_sec: 60
+calibration_methods:
+  - "none"
+  - "sigmoid"
+calibration_cv_folds: 3
+threshold_strategy: "f1_max"
+
+neg_control_repeats: 2
+permutation_n_permutations: 20
+single_feature_auc_warn: 0.90
+single_feature_auc_block: 0.98
+cv_test_gap_abs_tol: 0.02
+cv_test_gap_k_std: 3.0
+implausible_auc_max: 0.95
+min_slice_n: 30
+drop_features:
+  - "education"
+  - "fnlwgt"
+sensitive_columns:
+  - "sex"
+  - "race"
+slice_columns:
+  - "sex"
+  - "race"
+  - "age_band"
+  - "marital-status"

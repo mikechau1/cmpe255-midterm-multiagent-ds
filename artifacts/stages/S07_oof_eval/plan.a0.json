@@ -1,0 +1,83 @@
+{
+  "stage": "S07_oof_eval",
+  "objective": "Evaluate every baseline and tuned model across all 9 pre-registered metrics using 5-fold outer OOF predictions (post-tuning), select the winning model via the pre-registered 1-SE parsimony rule, compare probability calibration methods via 5-fold OOF Brier score, derive the decision threshold strictly from OOF predictions, and run error, permutation importance, and fairness slice diagnostics.",
+  "steps": [
+    {
+      "tool": "eval.cv_oof",
+      "params": {},
+      "rationale": "Run outer stratified CV for all baselines and tuned models across all 9 metrics",
+      "skill": "evaluation-calibration",
+      "needs_reference": null
+    },
+    {
+      "tool": "eval.select_model",
+      "params": {},
+      "rationale": "Select winning model using pre-registered 1-SE parsimony rule",
+      "skill": "evaluation-calibration",
+      "needs_reference": null
+    },
+    {
+      "tool": "calib.compare",
+      "params": {},
+      "rationale": "Compare none/sigmoid/isotonic calibration via nested OOF Brier score",
+      "skill": "evaluation-calibration",
+      "needs_reference": null
+    },
+    {
+      "tool": "threshold.from_oof",
+      "params": {},
+      "rationale": "Derive OOF-only decision threshold maximizing F1 and hash OOF probabilities",
+      "skill": "evaluation-calibration",
+      "needs_reference": null
+    },
+    {
+      "tool": "eval.error_analysis",
+      "params": {},
+      "rationale": "Compute OOF confusion matrix and TP/TN/FP/FN error feature profile",
+      "skill": "evaluation-calibration",
+      "needs_reference": null
+    },
+    {
+      "tool": "eval.perm_importance",
+      "params": {},
+      "rationale": "Compute validation-fold permutation importance and plots",
+      "skill": "evaluation-calibration",
+      "needs_reference": null
+    },
+    {
+      "tool": "fairness.slice_metrics",
+      "params": {},
+      "rationale": "Compute subgroup TPR/FPR/AUC slices on OOF with min_slice_n suppression",
+      "skill": "evaluation-calibration",
+      "needs_reference": null
+    },
+    {
+      "tool": "fairness.ablation",
+      "params": {},
+      "rationale": "Run diagnostic OOF ablation excluding sex and race",
+      "skill": "evaluation-calibration",
+      "needs_reference": null
+    }
+  ],
+  "success_gates": [
+    "G_METRICS_COMPLETE",
+    "G_THRESHOLD_OOF",
+    "G_SELECTION_RULE",
+    "G_BEATS_DUMMY",
+    "G_SLICES_REPORTED",
+    "G_MIN_SLICE_N"
+  ],
+  "retrieved_cases": [
+    "seed-011",
+    "seed-009",
+    "seed-010"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "metrics_oof",
+    "selection",
+    "calibration_oof",
+    "slices_oof",
+    "fig_roc_pr_oof"
+  ]
+}

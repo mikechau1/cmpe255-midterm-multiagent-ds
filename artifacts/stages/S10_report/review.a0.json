@@ -1,0 +1,26 @@
+{
+  "stage": "S10_report",
+  "gates": [
+    {
+      "gate_id": "G_REPORT_NUMBERS_TRACEABLE",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "traced_metrics_count": 29,
+        "untraced": []
+      },
+      "message": "All 29 report metrics traced directly to artifacts"
+    },
+    {
+      "gate_id": "G_REPORT_SECTIONS",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "missing_sections": []
+      },
+      "message": "All required report sections present"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

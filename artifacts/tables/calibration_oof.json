@@ -1,0 +1,40 @@
+{
+  "model": "hist_gradient_boosting",
+  "selected_calibration": "sigmoid",
+  "selection_criterion": "lowest_oof_brier_score",
+  "methods": {
+    "none": {
+      "roc_auc": 0.927649,
+      "pr_auc": 0.825168,
+      "f1": 0.706797,
+      "balanced_accuracy": 0.79459,
+      "accuracy": 0.871464,
+      "mcc": 0.629776,
+      "log_loss": 0.278695,
+      "brier_score": 0.088739,
+      "ece": 0.005005
+    },
+    "sigmoid": {
+      "roc_auc": 0.927877,
+      "pr_auc": 0.825659,
+      "f1": 0.708797,
+      "balanced_accuracy": 0.796134,
+      "accuracy": 0.872028,
+      "mcc": 0.631795,
+      "log_loss": 0.278427,
+      "brier_score": 0.088592,
+      "ece": 0.005202
+    },
+    "isotonic": {
+      "roc_auc": 0.927642,
+      "pr_auc": 0.825201,
+      "f1": 0.706402,
+      "balanced_accuracy": 0.793432,
+      "accuracy": 0.872156,
+      "mcc": 0.630837,
+      "log_loss": 0.279552,
+      "brier_score": 0.088653,
+      "ece": 0.003192
+    }
+  }
+}

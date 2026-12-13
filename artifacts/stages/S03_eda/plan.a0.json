@@ -1,0 +1,42 @@
+{
+  "stage": "S03_eda",
+  "objective": "Explore distributions, missingness, feature redundancy, correlations, and mutual information strictly on `TrainView`, producing quantitative EDA tables and 9 clear matplotlib visualizations that directly inform feature engineering.",
+  "steps": [
+    {
+      "tool": "eda.summary",
+      "params": {},
+      "rationale": "Compute TrainView summary statistics, missingness, and education 1:1 redundancy",
+      "skill": "eda-visualization",
+      "needs_reference": null
+    },
+    {
+      "tool": "eda.mutual_info",
+      "params": {},
+      "rationale": "Compute seeded train-only mutual information ranking",
+      "skill": "eda-visualization",
+      "needs_reference": null
+    },
+    {
+      "tool": "plots.eda",
+      "params": {},
+      "rationale": "Render all 9 publication-quality EDA matplotlib figures strictly on TrainView",
+      "skill": "eda-visualization",
+      "needs_reference": null
+    }
+  ],
+  "success_gates": [
+    "G_EDA_TRAIN_ONLY",
+    "G_FIGURES_PRESENT"
+  ],
+  "retrieved_cases": [
+    "seed-003",
+    "seed-009",
+    "seed-001"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "eda_summary",
+    "fig_target_balance",
+    "fig_mutual_info"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "stage": "S01_acquire_audit",
+  "attempt": 0,
+  "diagnosis": "Stage S01_acquire_audit passed all BLOCK gates and anti-reward-hacking invariants.",
+  "lessons": [
+    "Loaded 48790 deduplicated rows from verified local UCI Adult files (dropped 52 exact duplicates)."
+  ],
+  "next_action": "PROCEED",
+  "revision": null
+}

@@ -1,0 +1,15 @@
+{
+  "n_repeats": 3,
+  "repeat_aucs": [
+    0.499696,
+    0.495907,
+    0.507721
+  ],
+  "shuffled_mean_auc": 0.501108,
+  "shuffled_std_auc": 0.004925,
+  "real_lr_auc": 0.899995,
+  "perm_mean_auc": 0.498845,
+  "perm_std_auc": 0.01196,
+  "permutation_pvalue": 0.01,
+  "n_permutations": 99
+}

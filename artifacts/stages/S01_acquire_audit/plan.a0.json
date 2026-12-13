@@ -1,0 +1,35 @@
+{
+  "stage": "S01_acquire_audit",
+  "objective": "Load the UCI Adult Income dataset strictly from committed local raw files with cryptographic integrity checks, apply only row-wise stateless normalization, remove exact duplicate rows to prevent split leakage, and produce an initial dataset audit.",
+  "steps": [
+    {
+      "tool": "data.load",
+      "params": {},
+      "rationale": "Load committed UCI Adult raw files, verify SHA-256 checksums, apply stateless allowlist, dedupe",
+      "skill": "data-acquisition-audit",
+      "needs_reference": null
+    },
+    {
+      "tool": "data.profile",
+      "params": {},
+      "rationale": "Profile schema, missingness, duplicate count, and class balance",
+      "skill": "data-acquisition-audit",
+      "needs_reference": null
+    }
+  ],
+  "success_gates": [
+    "G_CHECKSUMS",
+    "G_SCHEMA",
+    "G_LABEL_BINARY",
+    "G_DEDUP_DONE"
+  ],
+  "retrieved_cases": [
+    "seed-001",
+    "seed-013",
+    "seed-008"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "data_audit"
+  ]
+}

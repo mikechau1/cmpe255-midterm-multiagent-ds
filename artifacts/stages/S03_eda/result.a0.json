@@ -1,0 +1,78 @@
+{
+  "stage": "S03_eda",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/tables/eda_summary.json",
+      "sha256": "8c955841425a5fd37a6b318b2e7a7fc257295f7ea2dbe68c903a0729e8a6afcc",
+      "kind": "json"
+    },
+    {
+      "path": "reports/figures/01_target_balance.png",
+      "sha256": "302a5e39e074e06b62dc6ad6a1ed51d6fa490c315c624654db188387ff9449f2",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/02_missingness.png",
+      "sha256": "e80ae2a15ca6a9baa627d53d6d7b815e1db73f8718fce1fab74a713b8ec5c789",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/03_numeric_by_class.png",
+      "sha256": "8508f916eaf1426421051389507070a2fa941353fd402ab0382ab5807659d85a",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/04_capital_log.png",
+      "sha256": "be1d6d16c3796014acb0ace6d5671649f83812c32ac346d4dec52685c881c7df",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/05_categorical_rates.png",
+      "sha256": "8e099471365b59210353fc3e3c9d3d079d5826b3d3b967dc8bcc7560027dcbc3",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/06_spearman_heatmap.png",
+      "sha256": "6be70e2316f5c584328e1e10e3fb5a1f0c2b5830a99f036f69ee05c7708a03b0",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/07_education_redundancy.png",
+      "sha256": "e5690c9960756d60cb6db83ecf4001ce3a7666712e2fb69cb4e9f8cc85ce0f32",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/08_mutual_info.png",
+      "sha256": "9a0beedac19cb9613d7b0bfb867e00aa15a57965ece291b8b3c276b7697c2284",
+      "kind": "figure"
+    },
+    {
+      "path": "reports/figures/09_age_hours_hexbin.png",
+      "sha256": "151dd5759f61933783b5bf23b3f4e2e3b76e359a0cc21f93fe5be818b7bb22a0",
+      "kind": "figure"
+    }
+  ],
+  "metrics": {
+    "n_figures": 9.0,
+    "mi_fnlwgt": 0.034422,
+    "mi_relationship": 0.115182
+  },
+  "notes": [
+    "Train-only EDA complete (9 figures). Confirmed education<->education-num 1:1=True and fnlwgt MI=0.0344."
+  ],
+  "data": {
+    "eda_data_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+    "expected_figures": [
+      "01_target_balance.png",
+      "02_missingness.png",
+      "03_numeric_by_class.png",
+      "04_capital_log.png",
+      "05_categorical_rates.png",
+      "06_spearman_heatmap.png",
+      "07_education_redundancy.png",
+      "08_mutual_info.png",
+      "09_age_hours_hexbin.png"
+    ]
+  }
+}

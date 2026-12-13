@@ -1,0 +1,29 @@
+{
+  "stage": "S06_tuning",
+  "objective": "Benchmark naive and interpretable baselines (`DummyClassifier(prior)`, `DummyClassifier(stratified)`, `LogisticRegression`) prior to hyperparameter tuning, then tune candidate model families using seeded `TPESampler` Optuna strictly inside inner stratified cross-validation on `TrainView`.",
+  "steps": [
+    {
+      "tool": "tuning.optuna_search",
+      "params": {},
+      "rationale": "Run bounded seeded Optuna TPE tuning on inner CV folds strictly on TrainView",
+      "skill": "modeling-baselines-tuning",
+      "needs_reference": "references/search_spaces.md"
+    }
+  ],
+  "success_gates": [
+    "G_BASELINES_PRESENT",
+    "G_TUNING_TRAIN_ONLY",
+    "G_BUDGET_RESPECTED"
+  ],
+  "retrieved_cases": [
+    "seed-007",
+    "seed-008",
+    "seed-006"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "baselines_oof",
+    "tuning_trials",
+    "best_params"
+  ]
+}

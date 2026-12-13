@@ -1,0 +1,32 @@
+{
+  "checksums_verified": true,
+  "file_checksums": {
+    "adult.data": "b003a07d546385e1c2a2558a08ffd71404425a3046a3d1c3f6f3fea6ca224bac",
+    "adult.test": "f06d8bb5cedbe624929804fb3bfb2666e70d7a38b496843600ec65fd0ab23332",
+    "adult.names": "57dba393cd38418c51295f54424d025a8994338d34e9128b64ceb79dbda0d01c"
+  },
+  "schema_valid": true,
+  "n_rows_raw_pooled": 48842,
+  "dropped_duplicates": 52,
+  "remaining_exact_duplicates": 0,
+  "subsampled": false,
+  "n_rows": 48790,
+  "n_cols": 15,
+  "unique_labels": [
+    0,
+    1
+  ],
+  "positive_rate": 0.239414,
+  "missing_pct": {
+    "workclass": 5.7286,
+    "occupation": 5.7491,
+    "native-country": 1.7545
+  },
+  "stateless_ops_applied": [
+    "strip",
+    "na_map",
+    "label_map",
+    "dedupe_exact"
+  ],
+  "data_hash": "95ed6f33ed1ec83031735a9395a238cd6cd2b441adc8585b5a547bce7e0b68e8"
+}

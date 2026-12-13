@@ -1,0 +1,10 @@
+{
+  "stage": "S07_oof_eval",
+  "attempt": 0,
+  "diagnosis": "Stage S07_oof_eval passed all BLOCK gates and anti-reward-hacking invariants. Recorded 1 WARN notice(s).",
+  "lessons": [
+    "Selected 'hist_gradient_boosting' via 1-SE rule (OOF ROC-AUC=0.9277, calibration='sigmoid', OOF threshold=0.3750)."
+  ],
+  "next_action": "PROCEED",
+  "revision": null
+}

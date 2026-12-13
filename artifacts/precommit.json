@@ -1,0 +1,28 @@
+{
+  "step": 60,
+  "model_id": "hist_gradient_boosting",
+  "calibration_method": "sigmoid",
+  "pipeline_path": "artifacts/models/final_pipeline.joblib",
+  "pipeline_sha256": "508d27767371ca08044c8bc5ce95d4b3321b8d4674baba024ab9b2d7e9d463ae",
+  "threshold": {
+    "value": 0.375,
+    "source": "oof",
+    "strategy": "f1_max",
+    "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+    "oof_f1": 0.726644,
+    "youden_j_threshold": 0.2347
+  },
+  "oof_pred_sha256": "6a91222a3868e997f50eaaf693980cef1506980f8b11296a01bea9b8948f7782",
+  "metrics": [
+    "roc_auc",
+    "pr_auc",
+    "f1",
+    "balanced_accuracy",
+    "accuracy",
+    "mcc",
+    "log_loss",
+    "brier_score",
+    "ece"
+  ],
+  "config_sha256": "8fc17b552ac2508cc114cb15c1fe867ccdf035859693ce8a43e48506591592d9"
+}

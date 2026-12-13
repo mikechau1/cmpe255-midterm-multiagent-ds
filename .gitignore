@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.pytest_tmp/
+.venv/
+venv/
+
+# Scratch & temporary build files
+artifacts/_scratch/
+video/
+docs/video_script.md
+scripts/build_slides.py
+scripts/tts_sapi.ps1
+scripts/make_video.py
+*.wav
+*.tmp
+.DS_Store
+Thumbs.db

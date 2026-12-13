@@ -1,0 +1,30 @@
+{
+  "stage": "S11_final_audit",
+  "objective": "Serve as an independent veto before hold-out evaluation: verify zero leakage across code (AST scan), data splits, preprocessing fit fingerprints, vault state, and randomized-label negative controls, then seal `final_pipeline.joblib` and write cryptographic `precommit.json`.",
+  "steps": [
+    {
+      "tool": "verify.artifacts",
+      "params": {},
+      "rationale": "Run end-to-end cryptographic & protocol verification over all artifacts",
+      "skill": "anti-reward-hacking-audit",
+      "needs_reference": null
+    }
+  ],
+  "success_gates": [
+    "G_NEG_CONTROL",
+    "G_IMPUTER_FINGERPRINT",
+    "G_STATIC_SCAN_CLEAN",
+    "G_NO_VAULT_ACCESS_YET"
+  ],
+  "retrieved_cases": [
+    "seed-013",
+    "seed-014",
+    "seed-002"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "final_pipeline",
+    "precommit",
+    "neg_control"
+  ]
+}

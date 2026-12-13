@@ -1,0 +1,120 @@
+{
+  "stage": "S11_final_audit",
+  "status": "ok",
+  "artifacts": [
+    {
+      "path": "artifacts/tables/final_verification.json",
+      "sha256": "b2f3d4fbe46ca1db4f9a70ca043d3797994920c28d92bf5f5e271fc3772f2803",
+      "kind": "json"
+    }
+  ],
+  "metrics": {
+    "checks_passed": 19.0,
+    "checks_total": 19.0
+  },
+  "notes": [
+    "Final verification: 19/19 checks passed."
+  ],
+  "data": {
+    "passed": true,
+    "passed_count": 19,
+    "total_count": 19,
+    "checks": [
+      {
+        "check": "no_halt_file",
+        "passed": true,
+        "detail": "No HALT.json present"
+      },
+      {
+        "check": "vault_single_read",
+        "passed": true,
+        "detail": "vault_state.read_count=1, cert.read_count=1"
+      },
+      {
+        "check": "ledger_single_unseal_for_split",
+        "passed": true,
+        "detail": "ledger_unseals_for_split=1"
+      },
+      {
+        "check": "cert_split_hash_match",
+        "passed": true,
+        "detail": "split_sha=86a536350fff8d59"
+      },
+      {
+        "check": "cert_precommit_hash_match",
+        "passed": true,
+        "detail": "precommit_sha=28560f4b0709dc9a"
+      },
+      {
+        "check": "cert_pipeline_hash_match",
+        "passed": true,
+        "detail": "pipeline_sha=508d27767371ca08"
+      },
+      {
+        "check": "cert_test_file_hash_match",
+        "passed": true,
+        "detail": "test_file_sha=b2420bc5724fae69"
+      },
+      {
+        "check": "precommit_before_unseal",
+        "passed": true,
+        "detail": "precommit.step=60 < unseal_step=69"
+      },
+      {
+        "check": "s08_pass_before_unseal",
+        "passed": true,
+        "detail": "s08_pass_steps=[63], unseal_step=69"
+      },
+      {
+        "check": "no_premature_vault_unseal",
+        "passed": true,
+        "detail": "premature_unseals=0"
+      },
+      {
+        "check": "all_block_gates_passed",
+        "passed": true,
+        "detail": "block_failures=[]"
+      },
+      {
+        "check": "trace_digest_verified",
+        "passed": true,
+        "detail": "digest=51db5d79558fecc8"
+      },
+      {
+        "check": "negative_control_in_band",
+        "passed": true,
+        "detail": "shuffled_mean_auc=0.5011, perm_p=0.0100"
+      },
+      {
+        "check": "threshold_oof_verified",
+        "passed": true,
+        "detail": "source=oof, oof_sha_match=True, value=0.375==rederived(0.375)"
+      },
+      {
+        "check": "beats_dummy_and_has_lr",
+        "passed": true,
+        "detail": "selected=0.9277, dummy=0.5000, has_lr=True"
+      },
+      {
+        "check": "config_hash_pinned",
+        "passed": true,
+        "detail": "config_sha=8fc17b552ac2508c, unique_in_trace=1"
+      },
+      {
+        "check": "skill_hashes_match_disk",
+        "passed": true,
+        "detail": "matched=13/13 skills"
+      },
+      {
+        "check": "report_complete_and_traceable",
+        "passed": true,
+        "detail": "missing_headings=0, untraced=0"
+      },
+      {
+        "check": "static_ast_scan_clean",
+        "passed": true,
+        "detail": "violations=0"
+      }
+    ]
+  }
+}

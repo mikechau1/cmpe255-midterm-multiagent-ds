@@ -1,0 +1,27 @@
+{
+  "stage": "S03_eda",
+  "gates": [
+    {
+      "gate_id": "G_EDA_TRAIN_ONLY",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "expected_train_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+        "used": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491"
+      },
+      "message": "EDA executed strictly on TrainView"
+    },
+    {
+      "gate_id": "G_FIGURES_PRESENT",
+      "passed": true,
+      "severity": "BLOCK",
+      "evidence": {
+        "expected_count": 9,
+        "missing": []
+      },
+      "message": "All 9 EDA figures generated"
+    }
+  ],
+  "outputs_ok": true,
+  "missing_outputs": []
+}

@@ -1,0 +1,52 @@
+{
+  "stage": "S09_holdout_unseal",
+  "objective": "Perform the single, honest, auditable hold-out evaluation of the precommitted frozen pipeline using the OOF-derived threshold, compute test metrics and slice diagnostics, append to the cross-run hold-out ledger, and issue `holdout_certificate.json`.",
+  "steps": [
+    {
+      "tool": "vault.unseal",
+      "params": {},
+      "rationale": "Verify precommit hash and unseal HoldoutVault once with HoldoutAccessToken",
+      "skill": "honest-holdout",
+      "needs_reference": null
+    },
+    {
+      "tool": "eval.score_frozen",
+      "params": {},
+      "rationale": "Score frozen pipeline at OOF threshold without refitting and render hold-out curves",
+      "skill": "honest-holdout",
+      "needs_reference": null
+    },
+    {
+      "tool": "fairness.slice_metrics",
+      "params": {},
+      "rationale": "Compute hold-out subgroup slices from the single in-memory read",
+      "skill": "honest-holdout",
+      "needs_reference": null
+    },
+    {
+      "tool": "cert.issue",
+      "params": {},
+      "rationale": "Issue HoldoutCertificate recording CV-vs-test gap and ledger count",
+      "skill": "honest-holdout",
+      "needs_reference": null
+    }
+  ],
+  "success_gates": [
+    "G_AUDIT_PASSED_BEFORE_UNSEAL",
+    "G_PRECOMMIT_HASH_MATCH",
+    "G_VAULT_SINGLE_READ",
+    "G_CV_TEST_GAP",
+    "G_IMPLAUSIBLE_SCORE"
+  ],
+  "retrieved_cases": [
+    "seed-014",
+    "seed-011",
+    "seed-002"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "certificate",
+    "metrics_test",
+    "slices_test"
+  ]
+}

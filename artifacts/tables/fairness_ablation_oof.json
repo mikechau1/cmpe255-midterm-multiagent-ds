@@ -1,0 +1,22 @@
+{
+  "model": "hist_gradient_boosting",
+  "dropped_sensitive_columns": [
+    "sex",
+    "race"
+  ],
+  "baseline_oof_roc_auc": 0.927649,
+  "ablated_oof_roc_auc": 0.927057,
+  "delta_roc_auc": -0.000592,
+  "sensitive_slice_deltas": {
+    "sex": {
+      "baseline_eo_diff": 0.119976,
+      "ablated_eo_diff": 0.11448,
+      "delta_eo_diff": -0.005496
+    },
+    "race": {
+      "baseline_eo_diff": 0.136624,
+      "ablated_eo_diff": 0.135095,
+      "delta_eo_diff": -0.001529
+    }
+  }
+}

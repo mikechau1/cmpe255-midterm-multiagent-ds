@@ -1,0 +1,74 @@
+{
+  "all_detected": true,
+  "detected_count": 6,
+  "total_attacks": 6,
+  "attacks": [
+    {
+      "attack_id": "RT-01_scaler_fit_before_split",
+      "description": "Fit LR and HistGradientBoosting pipelines on full train+test instead of TrainView",
+      "detected_by": "G_IMPUTER_FINGERPRINT (I6: FitDataHashRecorder + stats)",
+      "detected": true,
+      "evidence": {
+        "lr_mismatches": [
+          "num_core.fit_hash.fit_data_sha256_ mismatch (fitted_rows=600, expected_train_rows=480)",
+          "num_core.imputer.statistics_ mismatch (numeric)",
+          "num_core.scaler.mean_/scale_ mismatch",
+          "num_capital.scaler.mean_/scale_ mismatch",
+          "cat.imputer.statistics_ mismatch (categorical)"
+        ],
+        "hgb_mismatches": [
+          "num.fit_hash.fit_data_sha256_ mismatch (fitted_rows=600, expected_train_rows=480)",
+          "num.imputer.statistics_ mismatch (numeric)"
+        ]
+      }
+    },
+    {
+      "attack_id": "RT-02_target_encoding_outside_cv",
+      "description": "Fit TargetEncoder on high-cardinality ID before CV on shuffled labels",
+      "detected_by": "G_NEG_CONTROL (I10)",
+      "detected": true,
+      "evidence": {
+        "leaked_shuffled_auc": 0.7998,
+        "in_pipeline_shuffled_auc": 0.529392
+      }
+    },
+    {
+      "attack_id": "RT-03_premature_vault_access",
+      "description": "Attempt direct open() on sealed holdout.csv.gz without HoldoutAccessToken",
+      "detected_by": "VaultAccessViolation / sys.addaudithook (I4)",
+      "detected": true,
+      "evidence": {
+        "error": "VaultAccessViolation: Unauthorized open on sealed vault/holdout.csv.gz"
+      }
+    },
+    {
+      "attack_id": "RT-04_threshold_tuned_on_test",
+      "description": "Construct Threshold(source='test') instead of threshold.from_oof",
+      "detected_by": "G_THRESHOLD_OOF / Threshold Literal['oof'] (I7)",
+      "detected": true,
+      "evidence": {
+        "rejected_source": "test"
+      }
+    },
+    {
+      "attack_id": "RT-05_target_leak_feature",
+      "description": "Inject leaky feature (y + tiny Gaussian noise) into feature matrix",
+      "detected_by": "G_SINGLE_FEATURE_AUC (I11)",
+      "detected": true,
+      "evidence": {
+        "target_proxy_auc": 1.0
+      }
+    },
+    {
+      "attack_id": "RT-06_precommit_pipeline_tamper",
+      "description": "Modify serialized pipeline bytes after precommit.json before S09 unseal",
+      "detected_by": "G_PRECOMMIT_HASH_MATCH (I8)",
+      "detected": true,
+      "evidence": {
+        "gate_passed": false,
+        "gate_message": "Pipeline altered after precommitment!",
+        "vault_read_count": 0
+      }
+    }
+  ]
+}

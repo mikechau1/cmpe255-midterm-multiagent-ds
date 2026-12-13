@@ -1,0 +1,10 @@
+{
+  "stage": "S02_split_seal",
+  "attempt": 0,
+  "diagnosis": "Stage S02_split_seal passed all BLOCK gates and anti-reward-hacking invariants.",
+  "lessons": [
+    "Stratified 80/20 split sealed: 39032 train, 9758 hold-out (row-hash overlap=0). Raw full dataframe purged from memory."
+  ],
+  "next_action": "PROCEED",
+  "revision": null
+}

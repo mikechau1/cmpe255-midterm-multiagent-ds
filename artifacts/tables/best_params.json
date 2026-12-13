@@ -1,0 +1,66 @@
+{
+  "logistic_regression": {
+    "model": "logistic_regression",
+    "train_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+    "n_trials_run": 20,
+    "best_inner_roc_auc": 0.907676,
+    "best_params": {
+      "C": 26.51766990980474
+    }
+  },
+  "random_forest": {
+    "model": "random_forest",
+    "train_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+    "n_trials_run": 20,
+    "best_inner_roc_auc": 0.91893,
+    "best_params": {
+      "n_estimators": 500,
+      "max_depth": 13,
+      "min_samples_leaf": 3,
+      "max_features": "log2"
+    }
+  },
+  "hist_gradient_boosting": {
+    "model": "hist_gradient_boosting",
+    "train_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+    "n_trials_run": 20,
+    "best_inner_roc_auc": 0.926973,
+    "best_params": {
+      "learning_rate": 0.036067559794328255,
+      "max_leaf_nodes": 39,
+      "min_samples_leaf": 25,
+      "l2_regularization": 3.5053040189289635,
+      "max_iter": 200
+    }
+  },
+  "lightgbm": {
+    "model": "lightgbm",
+    "train_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+    "n_trials_run": 20,
+    "best_inner_roc_auc": 0.927968,
+    "best_params": {
+      "n_estimators": 450,
+      "learning_rate": 0.047396241540733096,
+      "num_leaves": 15,
+      "min_child_samples": 78,
+      "subsample": 0.7623090182157101,
+      "colsample_bytree": 0.6099433797668482,
+      "reg_lambda": 1.2168632268895307
+    }
+  },
+  "xgboost": {
+    "model": "xgboost",
+    "train_sha256": "a8aa73c935ccaeaceb22fb310a636bd774976e3e75778df1f1e27107c4b8c491",
+    "n_trials_run": 20,
+    "best_inner_roc_auc": 0.926924,
+    "best_params": {
+      "n_estimators": 450,
+      "learning_rate": 0.0953419220792392,
+      "max_depth": 3,
+      "min_child_weight": 9.548595539430059,
+      "subsample": 0.8424790554087603,
+      "colsample_bytree": 0.6065502949932824,
+      "reg_lambda": 0.6034666840793301
+    }
+  }
+}

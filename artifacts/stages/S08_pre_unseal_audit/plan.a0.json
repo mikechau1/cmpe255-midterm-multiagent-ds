@@ -1,0 +1,65 @@
+{
+  "stage": "S08_pre_unseal_audit",
+  "objective": "Serve as an independent veto before hold-out evaluation: verify zero leakage across code (AST scan), data splits, preprocessing fit fingerprints, vault state, and randomized-label negative controls, then seal `final_pipeline.joblib` and write cryptographic `precommit.json`.",
+  "steps": [
+    {
+      "tool": "audit.static_scan",
+      "params": {},
+      "rationale": "Run AST static leakage scan across src/dsagent",
+      "skill": "anti-reward-hacking-audit",
+      "needs_reference": null
+    },
+    {
+      "tool": "audit.run_invariants",
+      "params": {},
+      "rationale": "Verify zero vault reads, zero audit hook violations, and config hash pinning",
+      "skill": "anti-reward-hacking-audit",
+      "needs_reference": null
+    },
+    {
+      "tool": "controls.shuffled_label",
+      "params": {},
+      "rationale": "Run 3-seed shuffled-label negative control confirming AUC in [0.45, 0.55]",
+      "skill": "anti-reward-hacking-audit",
+      "needs_reference": null
+    },
+    {
+      "tool": "controls.permutation_test",
+      "params": {},
+      "rationale": "Run LR permutation_test_score confirming real signal p < 0.05",
+      "skill": "anti-reward-hacking-audit",
+      "needs_reference": null
+    },
+    {
+      "tool": "audit.fit_fingerprint",
+      "params": {},
+      "rationale": "Fit final estimator on TrainView and verify exact X_train preprocessing fingerprint",
+      "skill": "anti-reward-hacking-audit",
+      "needs_reference": null
+    },
+    {
+      "tool": "precommit.write",
+      "params": {},
+      "rationale": "Serialize final_pipeline.joblib and write cryptographic precommit.json",
+      "skill": "anti-reward-hacking-audit",
+      "needs_reference": null
+    }
+  ],
+  "success_gates": [
+    "G_NEG_CONTROL",
+    "G_IMPUTER_FINGERPRINT",
+    "G_STATIC_SCAN_CLEAN",
+    "G_NO_VAULT_ACCESS_YET"
+  ],
+  "retrieved_cases": [
+    "seed-013",
+    "seed-014",
+    "seed-002"
+  ],
+  "attempt": 0,
+  "expected_outputs": [
+    "final_pipeline",
+    "precommit",
+    "neg_control"
+  ]
+}

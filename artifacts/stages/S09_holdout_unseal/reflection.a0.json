@@ -1,0 +1,10 @@
+{
+  "stage": "S09_holdout_unseal",
+  "attempt": 0,
+  "diagnosis": "Stage S09_holdout_unseal passed all BLOCK gates and anti-reward-hacking invariants.",
+  "lessons": [
+    "Stage S09_holdout_unseal completed under precommitment and single-read protocol; hold-out metrics quarantined from CBR."
+  ],
+  "next_action": "PROCEED",
+  "revision": null
+}
